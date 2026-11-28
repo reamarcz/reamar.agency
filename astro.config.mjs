@@ -6,6 +6,7 @@ import sitemap from '@astrojs/sitemap';
 const SITEMAP_EXCLUDE = [
   /\/portal-demo(\/|$)/,
   /\/partneri(\/|$)/,
+  /\/homepage-v2(\/|$)/,
   /\/404\/?$/,
 ];
 
@@ -28,6 +29,7 @@ export default defineConfig({
     '/investice-3': '/investice',
     '/klientsky-portal-2': '/klientsky-portal',
     '/home-layout': '/',
+    '/homepage-v2': '/',
     '/agentura-pro-kupujici': '/',
     '/agentura-pro-kupujici-onepager': '/',
     '/sluzby': '/konzultace',

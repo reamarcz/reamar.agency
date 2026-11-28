@@ -66,10 +66,11 @@ export const server = {
         }
       } else if (formSource === 'poptavka-paticka') {
         const p = telefon.replace(/\s/g, '');
-        if (!jmeno || p.replace(/\D/g, '').length < 9) {
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        if (!jmeno || p.replace(/\D/g, '').length < 9 || !emailOk) {
           throw new ActionError({
             code: 'BAD_REQUEST',
-            message: 'Vyplňte jméno a platné telefonní číslo.',
+            message: 'Vyplňte jméno, telefon a platný e-mail.',
           });
         }
       } else if (formSource === 'pozemek-husinec-rez') {

@@ -1,0 +1,138 @@
+---
+---
+
+<section class="acc" aria-labelledby="acc-heading">
+  <p class="acc-eye">Co dostanete</p>
+  <h2 id="acc-heading">Přístup k&nbsp;našim<br />datům, kontaktům<br />a&nbsp;zkušenostem</h2>
+  <div class="acc-grid">
+    <article class="acc-wide">
+      <div>
+        <p class="acc-soft">Software</p>
+        <h3>Klientský portál</h3>
+        <p>Výběr bytů, předprodeje a&nbsp;naše data na jednom místě.</p>
+        <a href="/klientsky-portal">Prohlédnout →</a>
+      </div>
+      <img
+        src="/images/agency/portal-mobil-900.webp"
+        alt=""
+        width="900"
+        height="1600"
+        loading="lazy"
+        decoding="async"
+      />
+    </article>
+    <article class="acc-tile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2" /><path d="M5.5 19.5c1.2-3.1 3.4-4.6 6.5-4.6s5.3 1.5 6.5 4.6" /></svg>
+      <h3>Osobní konzultant</h3>
+      <p>3 měsíce jen pro vás.</p>
+    </article>
+    <article class="acc-tile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="1.5" /><path d="M9 8.5h6M9 12h6M9 15.5h4" /></svg>
+      <h3>Priority list</h3>
+      <p>Předprodeje jako první.</p>
+    </article>
+    <article class="acc-tile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6.5 5.5 12 5.5 21.5 12 21.5 12 17.5 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="2.4" /></svg>
+      <h3>Prohlídky a&nbsp;prověření</h3>
+      <p>I&nbsp;to, co v&nbsp;prospektu není.</p>
+    </article>
+    <article class="acc-tile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1.4 1.4 0 0 1 0 2l-7.1 7.1a1.4 1.4 0 0 1-2 0l-8-8Z" /><path d="M10 15.5l5-5" /><circle cx="10.3" cy="10.8" r=".9" /><circle cx="14.7" cy="15.2" r=".9" /><circle cx="7.2" cy="7.2" r="1" /></svg>
+      <h3>Vyjednávání</h3>
+      <p>Cena, splátky, parkování.</p>
+    </article>
+  </div>
+</section>
+
+<style>
+  .acc {
+    background: #fff;
+    color: #000;
+    font-family: 'Yellix', system-ui, sans-serif;
+    font-weight: 500;
+    padding: 56px 16px 64px;
+  }
+  .acc-eye {
+    margin: 0 0 12px;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.55);
+  }
+  .acc h2 {
+    margin: 0;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+  }
+  .acc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 28px;
+  }
+  .acc-wide,
+  .acc-tile {
+    background: #f5f5f7;
+  }
+  .acc-wide {
+    position: relative;
+    grid-column: 1 / -1;
+    min-height: 188px;
+    overflow: hidden;
+    padding: 18px 124px 18px 16px;
+  }
+  .acc-wide h3,
+  .acc-tile h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .acc-tile h3 { font-size: 14px; }
+  .acc-wide p,
+  .acc-tile p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: rgba(0, 0, 0, 0.55);
+  }
+  .acc-tile p { font-size: 12px; }
+  .acc-wide .acc-soft {
+    margin: 0 0 8px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.45);
+  }
+  .acc-wide a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #0a4fb3;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .acc-wide img {
+    position: absolute;
+    top: 16px;
+    right: 10px;
+    width: 110px;
+    height: auto;
+  }
+  .acc-tile { padding: 14px 12px 16px; }
+  .acc-tile svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    margin-bottom: 22px;
+  }
+
+  @media (min-width: 1024px) {
+    .acc { display: none; }
+  }
+</style>

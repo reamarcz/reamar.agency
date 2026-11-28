@@ -9,10 +9,11 @@ const defaultNavLinks: NavLink[] = [
 
 const { currentPath = '/' } = Astro.props;
 const path = currentPath.replace(/\/$/, '') || '/';
+const homeLike = path === '/';
 const cinematicNav = path === '/bydleni' || path === '/investice';
-const fullbleedNav = path === '/' || cinematicNav || path === '/o-nas';
+const fullbleedNav = homeLike || cinematicNav || path === '/o-nas';
 const portalNav = path === '/klientsky-portal';
-const autohideNav = path === '/' || path === '/investice' || path === '/o-nas';
+const autohideNav = homeLike || path === '/investice' || path === '/o-nas';
 const storiesOverview = path === '/pribehy-z-trhu';
 const overlayNav = path === '/agent-pro-kupujici' || path === '/o-nas' || storiesOverview || fullbleedNav;
 const navLinks = defaultNavLinks;
@@ -539,7 +540,8 @@ const isCurrent = (href: string) => {
       return null;
     }
     function dockFullbleed(header, mobile) {
-      if (!mobile || !header.hasAttribute('data-nav-fullbleed') || header.getAttribute('data-path') !== '/' || document.documentElement.classList.contains('intro-on')) {
+      var navPath = (header.getAttribute('data-path') || '').replace(/\/$/, '') || '/';
+      if (!mobile || !header.hasAttribute('data-nav-fullbleed') || navPath !== '/' || document.documentElement.classList.contains('intro-on')) {
         header.style.top = '';
         header.removeAttribute('data-nav-dock');
         return;

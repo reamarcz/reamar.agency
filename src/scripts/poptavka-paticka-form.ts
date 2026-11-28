@@ -88,12 +88,15 @@ export function initPoptavkaPatickaForms() {
       e.preventDefault();
       const nm = form.elements.namedItem('jmeno') as HTMLInputElement;
       const tel = form.elements.namedItem('telefon') as HTMLInputElement;
+      const em = form.elements.namedItem('email') as HTMLInputElement | null;
       const web = form.elements.namedItem('web') as HTMLInputElement;
       const nmEmpty = !nm.value.trim();
       const telShort = tel.value.replace(/\D/g, '').length < 9;
+      const emailBad = !em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim());
       nm.closest('.kb__f')?.classList.toggle('is-err', nmEmpty);
       tel.closest('.kb__f')?.classList.toggle('is-err', telShort);
-      if (form.querySelector('.is-err') || web?.value) return;
+      em?.closest('.kb__f')?.classList.toggle('is-err', emailBad);
+      if (emailBad || form.querySelector('.is-err') || web?.value) return;
 
       if (submitBtn) submitBtn.disabled = true;
 
@@ -110,6 +113,7 @@ export function initPoptavkaPatickaForms() {
           formSource: 'poptavka-paticka',
           jmeno: nm.value.trim(),
           telefon: tel.value.trim(),
+          email: em?.value.trim() ?? '',
           hledam,
           poznamka,
           zdroj,

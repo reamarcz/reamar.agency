@@ -186,6 +186,12 @@ const [noteLabel, notePlaceholder] = noteCopy[initialPreset as keyof typeof note
           </div>
 
           <label class="kb__f">
+            <small>E-mail <span class="kb__req" aria-hidden="true">*</span></small>
+            <input name="email" type="email" autocomplete="email" inputmode="email" placeholder="vas@email.cz" required />
+            <span class="kb__err">Zadejte platný e-mail.</span>
+          </label>
+
+          <label class="kb__f">
             <small data-note-label>{noteLabel}</small>
             <input
               name="poznamka"

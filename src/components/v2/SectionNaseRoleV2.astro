@@ -1,0 +1,129 @@
+---
+---
+
+<section class="role" aria-label="Naše role">
+  <figure class="role-photo">
+    <img
+      src="/images/agency/jan-vitvera-role.jpg"
+      alt="Jan Vitvera"
+      width="1200"
+      height="1600"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>
+      <p class="role-eye">Naše role</p>
+      <p class="role-quote">„Na trhu, kde každý chce prodat, my pomáháme dobře koupit.“</p>
+      <p class="role-by">Jan Vitvera · Agent pro kupující</p>
+    </figcaption>
+  </figure>
+  <div class="role-body">
+    <p class="role-eye">Motivace</p>
+    <p class="role-line role-line--dim">Developer chce prodat.</p>
+    <p class="role-line role-line--dim">Makléř chce prodat.</p>
+    <p class="role-line">My hájíme zájmy <span>kupujícího.</span></p>
+    <p class="role-lead">Nemáme důvod přesvědčovat vás o&nbsp;konkrétním bytě. Máme důvod najít pro vás ten správný.</p>
+    <a class="role-cta" href="#poptavka">
+      <img src="/images/arrow-1.svg" alt="" width="12" height="12" />
+      Probrat možnosti
+    </a>
+  </div>
+</section>
+
+<style>
+  .role {
+    background: #fff;
+    color: #000;
+    font-family: 'Yellix', system-ui, sans-serif;
+    font-weight: 500;
+  }
+  .role-photo {
+    position: relative;
+    height: 520px;
+    margin: 0;
+    overflow: hidden;
+  }
+  .role-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+  .role-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 58%, rgba(0, 0, 0, 0.78));
+  }
+  .role-photo figcaption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    padding: 22px;
+  }
+  .role-eye {
+    margin: 0 0 14px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.55);
+  }
+  .role-photo .role-eye {
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .role-quote {
+    margin: 0;
+    font-size: 25px;
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+    color: #fff;
+  }
+  .role-by {
+    margin: 10px 0 0;
+    font-size: 12px;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .role-body { padding: 44px 22px 56px; }
+  .role-line {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+  }
+  .role-line--dim { color: #a1a1a6; }
+  .role-line span { color: #0a4fb3; }
+  .role-lead {
+    margin: 18px 0 0;
+    max-width: 34ch;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #6e6e73;
+  }
+  .role-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 26px;
+    padding: 14px 16px;
+    background: #000;
+    color: #fff;
+    font-size: 14px;
+    line-height: 1;
+    text-decoration: none;
+  }
+  .role-cta img {
+    width: 12px;
+    height: 12px;
+    filter: brightness(0) invert(1);
+  }
+
+  @media (min-width: 1024px) {
+    .role { display: none; }
+  }
+</style>

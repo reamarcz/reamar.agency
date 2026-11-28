@@ -94,6 +94,15 @@ const reportPdf = '/docs/ukazka-reportu-zlevnene-projekty.pdf';
               height="1261"
             />
           </div>
+          <img
+            class="cz-phone"
+            src="/images/agency/portal-mobil-900.webp"
+            alt="Klientský portál REAMAR v telefonu"
+            width="900"
+            height="1611"
+            loading="lazy"
+            decoding="async"
+          />
           <div class="cz-pill cz-float cz-pill--top" style="--d:0s">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z" /></svg>
             <span>Předprodeje a nové projekty</span>
@@ -148,6 +157,62 @@ const reportPdf = '/docs/ukazka-reportu-zlevnene-projekty.pdf';
         </div>
       </div>
     </div>
+  </div>
+
+  <div class="cz-m">
+    <p class="cz-kicker">Exkluzivně</p>
+    <h2>Náš software a&nbsp;data<br /> vám dáváme k&nbsp;dispozici</h2>
+    <p class="cz-m-lead">Díky vlastním technologiím máme neustálý přehled o&nbsp;trhu. Stejné informace zpřístupňujeme i vám.</p>
+    <div class="cz-m-stage">
+      <img
+        class="cz-m-lap"
+        src={laptopSrc}
+        alt="Klientský portál REAMAR v notebooku"
+        width="2000"
+        height="1261"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <p class="cz-m-sub">Co v portálu najdete</p>
+    <div class="cz-rows">
+      <div class="cz-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" /><path d="M10 20.5h4" /></svg>
+        <div>
+          <b>Zlevněné projekty</b>
+          <span>upozornění v&nbsp;reálném čase</span>
+        </div>
+      </div>
+      <div class="cz-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l5 5" /></svg>
+        <div>
+          <b>Porovnání ceny s&nbsp;trhem</b>
+          <span>u&nbsp;každého bytu a&nbsp;projektu</span>
+        </div>
+      </div>
+      <div class="cz-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 19h16M7 19V11M12 19V6M17 19v-5" /></svg>
+        <div>
+          <b>Čtvrtletní report</b>
+          <a href="https://www.reamar.cz/prazsky-rezidencni-trh" target="_blank" rel="noopener noreferrer">Pražský rezidenční trh Q3/2026 ↗</a>
+        </div>
+      </div>
+    </div>
+    <a class="cz-pdf" href={reportPdf} target="_blank" rel="noopener noreferrer">
+      <img src="/images/agency/report-zlevnene-ukazka.webp" alt="" width="120" height="86" />
+      <span>
+        <span class="cz-pdf-k">Ukázka reportu</span>
+        <span class="cz-pdf-t">Zlevněné projekty v&nbsp;Praze</span>
+        <span class="cz-pdf-a">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 3.5h7l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-10.5A1.5 1.5 0 0 1 5.5 20V5A1.5 1.5 0 0 1 7 3.5z" /><path d="M14 3.5V9h5.5" /></svg>
+          Otevřít PDF
+        </span>
+      </span>
+    </a>
+    <a class="cz-m-cta" href="#poptavka">
+      <img src="/images/arrow-1.svg" alt="" width="12" height="12" />
+      Probrat možnosti
+    </a>
   </div>
 </section>
 
@@ -233,6 +298,9 @@ const reportPdf = '/docs/ukazka-reportu-zlevnene-projekty.pdf';
   .cz-laptop-wrap {
     position: relative;
     filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.16));
+  }
+  .cz-phone {
+    display: none;
   }
   .cz-laptop {
     display: block;
@@ -464,6 +532,16 @@ const reportPdf = '/docs/ukazka-reportu-zlevnene-projekty.pdf';
       width: 14px;
       height: 14px;
     }
+    .cz-laptop-wrap,
+    .cz-tabs {
+      display: none;
+    }
+    .cz-phone {
+      display: block;
+      width: min(220px, 64%);
+      height: auto;
+      margin: 36px auto 8px;
+    }
   }
 
   @media (min-width: 768px) {
@@ -592,6 +670,140 @@ const reportPdf = '/docs/ukazka-reportu-zlevnene-projekty.pdf';
     .cz-tab[aria-selected='true']::after {
       animation: none;
       transform: scaleX(1);
+    }
+  }
+
+  .cz-m { display: none; }
+
+  @media (max-width: 1023px) {
+    .cz {
+      background: #fff;
+      padding: 64px 22px 56px;
+      overflow-x: clip;
+    }
+    .cz-in { display: none; }
+    .cz-m { display: block; }
+    .cz-m .cz-kicker { text-align: left; }
+    .cz-m h2 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+      text-align: left;
+    }
+    .cz-m h2 br { display: inline; }
+    .cz-m-lead {
+      margin: 0;
+      max-width: none;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.4;
+      color: #86868b;
+    }
+    .cz-m-stage {
+      margin: 56px -22px 0;
+      overflow: hidden;
+    }
+    .cz-m-lap {
+      display: block;
+      width: 560px;
+      max-width: none;
+      height: auto;
+      margin: 0 0 0 22px;
+    }
+    .cz-m-sub {
+      margin: 56px 0 0;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      text-transform: uppercase;
+      color: rgba(0, 0, 0, 0.55);
+    }
+    .cz-rows { margin: 12px -6px 0; }
+    .cz-row {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      align-items: center;
+      padding: 13px 0 13px 4px;
+    }
+    .cz-row + .cz-row { border-top: 1px solid #e5e5e7; }
+    .cz-row svg {
+      width: 20px;
+      height: 20px;
+    }
+    .cz-row b {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .cz-row span,
+    .cz-row a {
+      display: block;
+      margin-top: 2px;
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: #86868b;
+      text-decoration: none;
+    }
+    .cz-row a { color: #0a4fb3; }
+    .cz-pdf {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 14px;
+      align-items: center;
+      margin: 20px -6px 0;
+      padding: 12px;
+      background: #f5f5f7;
+      color: inherit;
+      text-decoration: none;
+    }
+    .cz-pdf img {
+      width: 120px;
+      height: 86px;
+      object-fit: cover;
+      object-position: top;
+    }
+    .cz-pdf-k {
+      display: block;
+      font-size: 12px;
+      color: rgba(0, 0, 0, 0.45);
+    }
+    .cz-pdf-t {
+      display: block;
+      margin-top: 2px;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .cz-pdf-a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      color: #0a4fb3;
+      font-size: 14px;
+    }
+    .cz-pdf-a svg { width: 16px; height: 16px; }
+    .cz-m-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 22px -6px 0;
+      padding: 16px;
+      background: #000;
+      color: #fff;
+      font-size: 15px;
+      line-height: 1;
+      text-decoration: none;
+    }
+    .cz-m-cta img {
+      width: 12px;
+      height: 12px;
+      filter: brightness(0) invert(1);
     }
   }
 </style>

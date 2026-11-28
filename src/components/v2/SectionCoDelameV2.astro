@@ -1,0 +1,287 @@
+---
+---
+
+<section class="cd" aria-label="Co děláme" data-cd-live>
+  <div class="cd-grid" data-cd-cards>
+    <article class="cd-wide">
+      <img
+        src="/images/agency/vyjednavani-honza-2.webp"
+        alt="Jednání s developerem"
+        width="1200"
+        height="800"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="cd-wide-copy">
+        <h3>Vyjednáváme lepší podmínky u&nbsp;developerů</h3>
+        <p>Chodíme s&nbsp;vámi k&nbsp;developerům a&nbsp;jednáme o&nbsp;ceně, splátkách i&nbsp;parkování. Víme, o&nbsp;čem má smysl vyjednávat.</p>
+      </div>
+    </article>
+    <article class="cd-sm">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l5 5" /></svg>
+      <h3>Hledáme napříč celým trhem</h3>
+      <p>Téměř 10&nbsp;000 bytů v&nbsp;Praze, včetně neveřejných nabídek.</p>
+    </article>
+    <article class="cd-sm">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6.5 5.5 12 5.5 21.5 12 21.5 12 17.5 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="2.4" /></svg>
+      <h3>Prověřujeme projekty i&nbsp;developery</h3>
+      <p>Rozeznáme dobrou koupi od dobrého marketingu.</p>
+    </article>
+  </div>
+
+  <div class="cd-pre">
+    <p class="cd-eye">Předprodeje</p>
+    <h2>Dostaneme vás<br />k&nbsp;<span>předprodejům</span><br />jako první</h2>
+    <p class="cd-lead">Díky našim kontaktům víme o&nbsp;projektech dřív, než jdou do prodeje. Řešíme tak nabídky, ke kterým se kupující sám nedostane.</p>
+    <div class="cd-note" data-cd-note>
+      <span class="cd-r" aria-hidden="true">R</span>
+      <div class="cd-note-copy">
+        <div class="cd-note-top">
+          <span>REAMAR · Priority List</span>
+          <span class="cd-now">teď</span>
+        </div>
+        <p><span class="cd-emoji" aria-hidden="true">🏠</span> Nový projekt v&nbsp;Praze 5 jde do předprodeje. Máte přístup jako první.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cd {
+    background: #fff;
+    color: #000;
+    font-family: 'Yellix', system-ui, sans-serif;
+    font-weight: 500;
+    padding: 8px 16px 56px;
+  }
+  .cd-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .cd-wide,
+  .cd-sm,
+  .cd-note {
+    background: #f5f5f7;
+  }
+  .cd-wide {
+    grid-column: 1 / -1;
+    overflow: hidden;
+  }
+  .cd-wide img {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+  .cd-wide-copy {
+    padding: 16px 16px 18px;
+  }
+  .cd-wide h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .cd-wide p,
+  .cd-sm p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: rgba(0, 0, 0, 0.55);
+  }
+  .cd-sm {
+    padding: 16px 14px 18px;
+  }
+  .cd-sm svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    margin-bottom: 28px;
+  }
+  .cd-sm h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .cd-sm p { font-size: 12px; }
+  .cd-pre { padding-top: 64px; }
+  .cd-eye {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.55);
+  }
+  .cd-pre h2 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+  }
+  .cd-pre h2 span { color: #0a4fb3; }
+  .cd-lead {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: rgba(0, 0, 0, 0.55);
+  }
+  .cd-note {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 22px;
+    padding: 14px 16px;
+    border-radius: 18px;
+  }
+  .cd-r {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #000;
+    color: #fff;
+    font-size: 16px;
+    line-height: 1;
+  }
+  .cd-note-copy {
+    flex: 1;
+    min-width: 0;
+  }
+  .cd-note-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    line-height: 1.2;
+    color: rgba(0, 0, 0, 0.72);
+  }
+  .cd-note-top span:first-child {
+    min-width: 0;
+  }
+  .cd-now {
+    flex: none;
+    color: rgba(0, 0, 0, 0.4);
+  }
+  .cd-note p {
+    margin: 3px 0 0;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .cd-emoji {
+    display: inline-block;
+    margin-right: 4px;
+    font-size: 15px;
+    line-height: 1;
+    transform: translateY(1px);
+  }
+
+  .cd.is-motion .cd-wide,
+  .cd.is-motion .cd-sm,
+  .cd.is-motion .cd-note {
+    opacity: 0;
+  }
+  .cd.is-motion .cd-wide,
+  .cd.is-motion .cd-sm {
+    transform: translateY(14px);
+  }
+  .cd.is-motion .cd-note {
+    transform: translateY(-18px) scale(0.96);
+    transform-origin: 50% 0;
+  }
+  .cd.is-motion.is-cards .cd-wide,
+  .cd.is-motion.is-cards .cd-sm {
+    animation: cd-card-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .cd.is-motion.is-cards .cd-sm:nth-child(2) { animation-delay: 0.08s; }
+  .cd.is-motion.is-cards .cd-sm:nth-child(3) { animation-delay: 0.16s; }
+  .cd.is-motion .cd-note.is-in {
+    animation: cd-note-in 0.72s cubic-bezier(0.16, 1.2, 0.3, 1) forwards;
+  }
+  .cd.is-motion .cd-note.is-in .cd-r {
+    animation: cd-r-pop 0.55s ease 0.48s;
+  }
+  .cd.is-motion .cd-note.is-in .cd-now {
+    animation: cd-now 2.2s ease-in-out 0.7s infinite;
+  }
+
+  @keyframes cd-card-in {
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes cd-note-in {
+    0% { opacity: 0; transform: translateY(-18px) scale(0.96); }
+    62% { opacity: 1; transform: translateY(3px) scale(1.015); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes cd-r-pop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.14); }
+    100% { transform: scale(1); }
+  }
+  @keyframes cd-now {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cd.is-motion .cd-wide,
+    .cd.is-motion .cd-sm,
+    .cd.is-motion .cd-note,
+    .cd.is-motion .cd-note.is-in,
+    .cd.is-motion .cd-note.is-in .cd-r,
+    .cd.is-motion .cd-note.is-in .cd-now {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .cd { display: none; }
+  }
+</style>
+
+<script>
+  function initCdLive() {
+    const root = document.querySelector('[data-cd-live]');
+    if (!root || root.dataset.cdReady) return;
+    root.dataset.cdReady = '1';
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cards = root.querySelector('[data-cd-cards]');
+    const note = root.querySelector('[data-cd-note]');
+    if (reduced) {
+      root.classList.add('is-cards');
+      note?.classList.add('is-in');
+      return;
+    }
+
+    root.classList.add('is-motion');
+    const watch = (el, onIn, threshold) => {
+      if (!el) return;
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          onIn();
+          io.disconnect();
+        },
+        { threshold }
+      );
+      io.observe(el);
+    };
+    watch(cards, () => root.classList.add('is-cards'), 0.35);
+    watch(note, () => note.classList.add('is-in'), 0.7);
+  }
+
+  initCdLive();
+  document.addEventListener('astro:page-load', initCdLive);
+</script>

@@ -33,7 +33,7 @@ const scenarios: Scenario[] = [
     clip: 0,
     pace: { read: 1400, dots: 1300, scene: 4200 },
     msgs: [
-      { text: 'Pane Dvořáku, u toho 4+kk v Karlíně jsem s developerem domluvil slevu 4 %.' },
+      { text: 'Pane Dvořáku, u toho 4+kk v\u00a0Karlíně jsem s\u00a0developerem domluvil slevu 4\u00a0%.' },
       { text: 'Podmínkou je podpis smlouvy do 14 dnů. Je to poslední byt v projektu, developer ho chce prodat.' },
       { text: 'To je přes půl milionu?', me: true },
       { text: 'Přesně tak. Mám připravit rezervaci?' },
@@ -89,6 +89,13 @@ const clips = [
         <h2 id="cda-title">{title}</h2>
 
         <div class="cda-chat" data-cda-chat>
+          <div class="cda-stories" aria-hidden="true">
+            {scenarios.map(() => (
+              <span class="cda-story" data-cda-story>
+                <span></span>
+              </span>
+            ))}
+          </div>
           <div class="cda-who">
             <img src={avatarSrc} alt="" width="44" height="44" loading="lazy" decoding="async" />
             <div class="cda-who-id">
@@ -186,7 +193,7 @@ const clips = [
         data-track="whatsapp"
       >
         <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-          <path d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.98.53 3.9 1.54 5.6L2 22l4.72-1.55a9.9 9.9 0 0 0 5.32 1.55h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.77 13.98c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.79-4.2-4.93-4.4-.14-.2-1.16-1.54-1.16-2.94 0-1.4.73-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.17 0 .41-.07.64.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.2-.15.32-.3.49-.14.17-.3.38-.43.51-.14.14-.29.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.24 2.25 1.38.28.14.44.12.6-.07.17-.2.7-.81.89-1.09.19-.28.38-.23.64-.14.26.1 1.66.78 1.94.93.28.14.47.21.54.33.07.12.07.69-.17 1.37z"></path>
+          <path d="M4 5.5h16a2 2 0 0 1 2 2v8.2a2 2 0 0 1-2 2H9.4L4 21.2V7.5a2 2 0 0 1 2-2z"></path>
         </svg>
         {ctaLabel}<span class="cda-cta-name"> Honzovi</span>
       </a>
@@ -196,6 +203,9 @@ const clips = [
 </section>
 
 <style>
+  .cda-stories {
+    display: none;
+  }
   .cda-in {
     max-width: 1180px;
     margin: 0 auto;
@@ -402,19 +412,66 @@ const clips = [
     margin-top: 28px;
   }
   @media (max-width: 1023px) {
+    .cda {
+      background: #f1f1f1;
+    }
+    .cda-in {
+      padding: 56px 16px 36px;
+    }
     .cda-kicker,
     .cda h2 {
       text-align: center;
     }
     .cda-chat {
-      margin-top: 48px;
+      margin-top: 40px;
+      padding: 22px 20px 28px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: none;
+    }
+    .cda-stories {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 18px;
+    }
+    .cda-story {
+      flex: 1;
+      height: 2px;
+      overflow: hidden;
+      background: #e0e0e3;
+    }
+    .cda-story span {
+      display: block;
+      height: 100%;
+      background: #000;
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+    .cda-tabs,
+    .cda-tab-progress {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    .cda-who {
+      padding-bottom: 16px;
+      border-bottom: 1px solid #ececef;
     }
     .cda-msgs {
-      gap: 14px;
-      padding-top: 22px;
+      gap: 12px;
+      padding-top: 20px;
+    }
+    .cda-bubble,
+    .cda-m--me .cda-bubble {
+      max-width: 86%;
+      padding: 13px 16px;
+      font-size: 15px;
     }
     .cda-stage {
-      margin-top: 52px;
+      margin-top: 22px;
       text-align: center;
     }
   }
@@ -658,6 +715,18 @@ const clips = [
       animation: none;
     }
   }
+
+  @media (max-width: 1023px) {
+    .cda-in {
+      padding: 56px 16px 36px;
+    }
+    .cda.is-js .cda-cta {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
 </style>
 
 <script>
@@ -738,10 +807,16 @@ const clips = [
 
     const showCtas = () => ctas.forEach((el) => el.classList.add('is-in'));
 
-    const setProgress = (_index: number, value: number) => {
+    const stories = [...sec.querySelectorAll<HTMLElement>('[data-cda-story] span')];
+    const setProgress = (index: number, value: number) => {
       const scale = `scaleX(${Math.max(0, Math.min(1, value))})`;
       fills.forEach((fill) => {
         fill.style.transform = scale;
+      });
+      stories.forEach((bar, i) => {
+        if (i < index) bar.style.transform = 'scaleX(1)';
+        else if (i === index) bar.style.transform = scale;
+        else bar.style.transform = 'scaleX(0)';
       });
     };
 
@@ -880,12 +955,14 @@ const clips = [
     };
 
     if (!reduced) sec.classList.add('is-js');
+    else setProgress(0, 1);
     measure();
 
     const open = (index: number) => {
       if (index < 0 || index >= lists.length) return;
       if (reduced) {
         showList(index);
+        setProgress(index, 1);
         return;
       }
       auto = false;

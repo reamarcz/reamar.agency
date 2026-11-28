@@ -2,14 +2,17 @@
 import Layout from '../layouts/Layout.astro';
 import HeroStrip from '../components/HeroStrip.astro';
 import SectionBuyersAgentHorizont from '../components/SectionBuyersAgentHorizont.astro';
+import SectionCoDelameV2 from '../components/v2/SectionCoDelameV2.astro';
+import SectionNaseRoleV2 from '../components/v2/SectionNaseRoleV2.astro';
 import SectionNasPribeh from '../components/SectionNasPribeh.astro';
 import ManifestSection from '../components/ManifestSection.astro';
 import SectionPorovnaniNakup from '../components/SectionPorovnaniNakup.astro';
-import SectionZastoupeni from '../components/onepager/SectionZastoupeni.astro';
-import CoZiskate from '../components/CoZiskate.astro';
-import SectionCoDelaAgent from '../components/SectionCoDelaAgent.astro';
+import SectionZastoupeniV2 from '../components/v2/SectionZastoupeniV2.astro';
+import CoZiskateV2 from '../components/v2/CoZiskateV2.astro';
+import SectionCoDelaAgentV2 from '../components/v2/SectionCoDelaAgentV2.astro';
 import CoOdNasDostanete from '../components/CoOdNasDostanete.astro';
 import NasRozdil from '../components/NasRozdil.astro';
+import SectionCoDostaneteV2 from '../components/v2/SectionCoDostaneteV2.astro';
 import SectionReference from '../components/SectionReference.astro';
 import SectionFooter from '../components/SectionFooter.astro';
 import PoptavkaPatickaSvetla from '../components/PoptavkaPatickaSvetla.astro';
@@ -32,7 +35,7 @@ const s = seoPages.home;
   <JsonLd data={organizationGraph()} />
   <div class="hero-cover hero-cover--plain-em">
     <div class="hero-cover-pin">
-      <HeroStrip />
+      <HeroStrip playLabel="Přehrát díly" playHref="/pribehy-z-trhu/" />
     </div>
     <SectionBuyersAgentHorizont
       videoSrc="/video/penthouse-nahled.mp4"
@@ -41,12 +44,14 @@ const s = seoPages.home;
       showPack={false}
     />
   </div>
+  <SectionCoDelameV2 />
   <div class="home-flow">
-    <div class="home-slot home-chat"><SectionCoDelaAgent /></div>
+    <div class="home-slot home-chat"><SectionCoDelaAgentV2 /></div>
     <div class="home-slot home-zazemi"><CoOdNasDostanete /></div>
     <div class="home-slot home-role">
       <NasRozdil videoSrc="/videos/motivace.mp4" poster="/videos/motivace-poster.jpg" layout="editorial" />
     </div>
+    <div class="home-slot home-role2"><SectionNaseRoleV2 /></div>
     <div class="home-slot home-pribeh">
       <SectionNasPribeh
         ctaHref="/o-nas"
@@ -57,8 +62,9 @@ const s = seoPages.home;
     <div class="home-slot home-compare">
       <SectionPorovnaniNakup ctaHref="#poptavka" />
     </div>
-    <div class="home-slot home-rozhodnuti"><SectionZastoupeni showCompare /></div>
-    <div class="home-slot home-software"><CoZiskate ctaHref="/klientsky-portal" /></div>
+    <div class="home-slot home-rozhodnuti"><SectionZastoupeniV2 showCompare /></div>
+    <div class="home-slot home-dostanete"><SectionCoDostaneteV2 /></div>
+    <div class="home-slot home-software"><CoZiskateV2 ctaHref="/klientsky-portal" /></div>
     <div class="home-slot home-reference"><SectionReference /></div>
     <div class="home-slot home-kontakt">
       <PoptavkaPatickaSvetla
@@ -87,7 +93,15 @@ const s = seoPages.home;
     display: contents;
   }
 
-  @media (max-width: 899px) {
+  @media (max-width: 1023px) {
+    .hero-cover :global(section.bah) {
+      background: #fff;
+    }
+    .hero-cover :global(.bah__viewport),
+    .hero-cover :global(.bah__video),
+    .hero-cover :global(.bah__cap) {
+      display: none;
+    }
     .home-flow {
       display: flex;
       flex-direction: column;
@@ -97,18 +111,41 @@ const s = seoPages.home;
       width: 100%;
       min-width: 0;
     }
-    .home-chat { order: 1; }
-    .home-zazemi { order: 2; }
-    .home-software { order: 3; }
-    .home-rozhodnuti { order: 4; }
-    .home-role { order: 5; }
-    .home-pribeh { order: 6; }
+    .home-role2 { order: 1; }
+    .home-rozhodnuti { order: 2; }
+    .home-dostanete { order: 3; }
+    .home-software { order: 4; }
+    .home-pribeh { order: 5; }
+    .home-chat { order: 6; }
     .home-reference { order: 7; }
     .home-kontakt { order: 8; }
     .home-footer { order: 9; }
+    .home-zazemi,
+    .home-role,
     .home-manifest,
     .home-compare {
       display: none;
+    }
+
+    .home-pribeh :global(.pribeh-section .pribeh-line),
+    .home-pribeh :global(.pribeh-section .pribeh-body) {
+      margin-left: 0;
+    }
+    .home-pribeh :global(.pribeh-section .pribeh-body) {
+      max-width: 18.5rem;
+    }
+
+    .home-reference :global(section) {
+      background: #f1f1f1;
+    }
+    .home-reference :global(.ref-card),
+    .home-reference :global(.ref-cta),
+    .home-reference :global(.ref-video) {
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .home-reference :global(.ref-cta:hover) {
+      box-shadow: none;
     }
   }
 
