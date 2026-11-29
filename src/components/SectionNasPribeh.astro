@@ -18,9 +18,9 @@ const Heading = headingAs;
 const ctaExternal = typeof ctaHref === 'string' && ctaHref.startsWith('http');
 const image = '/images/agency/Storyholder.jpeg';
 const lines = [
-  { text: 'Nejdřív pro sebe.', em: false, indent: 0 },
-  { text: 'Pak pro rodinu.', em: false, indent: 1 },
-  { text: 'Dnes pro klienty.', em: true, indent: 2 },
+  { text: 'Nejdřív pro sebe.', em: false },
+  { text: 'Pak pro rodinu.', em: false },
+  { text: 'Dnes pro klienty.', em: true },
 ];
 ---
 
@@ -29,6 +29,7 @@ const lines = [
   class:list={['pribeh-section relative w-full overflow-hidden', underNav && 'pribeh-section--hero']}
   aria-labelledby="pribeh-heading"
   data-pribeh
+  data-dn-dark
 >
   <div class="relative h-[64vh] min-h-[520px] max-h-[760px] w-full">
     <div class="absolute inset-0" data-sm-parallax>
@@ -52,7 +53,7 @@ const lines = [
           {lines.map((line, index) => (
             <span
               class:list={['pribeh-line', line.em && 'pribeh-em']}
-              style={`--i: ${index}; --indent: ${line.indent}`}
+              style={`--i: ${index}`}
             >
               {line.text}
             </span>
@@ -125,7 +126,7 @@ const lines = [
     width: fit-content;
     opacity: 0;
     transform: translateY(14px);
-    margin-left: calc(var(--indent) * 1.25rem);
+    margin-left: 0;
   }
   .pribeh-line.is-in {
     animation: pribeh-line-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -140,7 +141,7 @@ const lines = [
     padding-bottom: 0.02em;
   }
   .pribeh-body {
-    margin-left: 2.5rem;
+    margin-left: 0;
   }
   @media (prefers-reduced-motion: reduce) {
     .pribeh-line {

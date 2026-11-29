@@ -1,4 +1,12 @@
 ---
+const steps = [
+  { n: '01', title: 'Nezávazná konzultace', text: 'Ujasníme si, co hledáte a\u00a0jak vám můžeme pomoct.' },
+  { n: '02', title: 'Souhlas se spoluprací', text: 'Potvrdíte rozsah služeb a\u00a0začínáme.' },
+  { n: '03', title: 'Hledáme pro vás', text: 'Průběžně, přes klientský portál.' },
+  { n: '04', title: 'Prohlídky a prověření', text: 'Chodíme s\u00a0vámi na místo.' },
+  { n: '05', title: 'Vyjednávání', text: 'Jdeme s\u00a0vámi k\u00a0developerovi.' },
+  { n: '06', title: 'Rezervace a koupě', text: 'Provedeme vás smlouvami až k\u00a0podpisu.' },
+];
 ---
 
 <section class="acc" aria-labelledby="acc-heading">
@@ -42,7 +50,29 @@
       <p>Cena, splátky, parkování.</p>
     </article>
   </div>
+  <button type="button" class="acc-how" data-acc-how>
+    <span>Jak to funguje</span>
+  </button>
 </section>
+
+<div class="acc-ov" data-acc-overlay hidden>
+  <div class="acc-md" role="dialog" aria-modal="true" aria-labelledby="acc-how-title" tabindex="-1">
+    <button type="button" class="acc-md-close" data-acc-close>Zavřít</button>
+    <p class="acc-md-eye">Jak to funguje</p>
+    <h2 id="acc-how-title">Od konzultace k&nbsp;podpisu</h2>
+    <ol class="acc-md-steps">
+      {steps.map((step) => (
+        <li>
+          <span>{step.n}</span>
+          <div>
+            <b>{step.title}</b>
+            <p>{step.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</div>
 
 <style>
   .acc {
@@ -131,8 +161,134 @@
     height: 22px;
     margin-bottom: 22px;
   }
+  .acc-how {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 22px 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.2;
+    color: #000;
+    cursor: pointer;
+  }
+  .acc-how span {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.85);
+  }
+  .acc-how:hover { opacity: 0.7; }
+  .acc-ov {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.72);
+  }
+  .acc-ov[hidden] { display: none; }
+  .acc-md {
+    width: min(520px, 100%);
+    max-height: min(86vh, 720px);
+    overflow: auto;
+    background: #fff;
+    color: #000;
+    padding: 22px 20px 8px;
+    font-family: 'Yellix', system-ui, sans-serif;
+    font-weight: 500;
+  }
+  .acc-md-close {
+    display: block;
+    margin: 0 0 18px auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #000;
+    cursor: pointer;
+  }
+  .acc-md-close:hover { opacity: 0.7; }
+  .acc-md-eye {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.55);
+  }
+  .acc-md h2 {
+    margin: 12px 0 0;
+    text-align: left;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .acc-md-steps {
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+  }
+  .acc-md-steps li {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+  .acc-md-steps li span {
+    font-size: 12px;
+    line-height: 1.4;
+    color: rgba(0, 0, 0, 0.45);
+  }
+  .acc-md-steps b {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .acc-md-steps li p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #6e6e73;
+  }
 
   @media (min-width: 1024px) {
     .acc { display: none; }
   }
 </style>
+
+<script>
+  const root = document.querySelector('.acc');
+  const overlay = document.querySelector('[data-acc-overlay]');
+  const openBtn = document.querySelector('[data-acc-how]');
+  const dialog = overlay?.querySelector('.acc-md');
+  if (root && overlay instanceof HTMLElement && openBtn instanceof HTMLElement && dialog instanceof HTMLElement && overlay.dataset.live !== '1') {
+    overlay.dataset.live = '1';
+    const closeBtn = overlay.querySelector('[data-acc-close]');
+    const open = () => {
+      overlay.hidden = false;
+      document.body.style.overflow = 'hidden';
+      dialog.focus();
+    };
+    const close = () => {
+      overlay.hidden = true;
+      document.body.style.overflow = '';
+      openBtn.focus();
+    };
+    openBtn.addEventListener('click', open);
+    closeBtn?.addEventListener('click', close);
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay) close();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !overlay.hidden) close();
+    });
+  }
+</script>

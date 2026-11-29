@@ -1,18 +1,23 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import HeroStrip from '../components/HeroStrip.astro';
+import HeroV3 from '../components/v3/HeroV3.astro';
 import SectionBuyersAgentHorizont from '../components/SectionBuyersAgentHorizont.astro';
 import SectionCoDelameV2 from '../components/v2/SectionCoDelameV2.astro';
 import SectionNaseRoleV2 from '../components/v2/SectionNaseRoleV2.astro';
+import SectionNaseRoleV3 from '../components/v3/SectionNaseRoleV3.astro';
 import SectionNasPribeh from '../components/SectionNasPribeh.astro';
 import ManifestSection from '../components/ManifestSection.astro';
 import SectionPorovnaniNakup from '../components/SectionPorovnaniNakup.astro';
 import SectionZastoupeniV2 from '../components/v2/SectionZastoupeniV2.astro';
+import SectionZastoupeniV3 from '../components/v3/SectionZastoupeniV3.astro';
 import CoZiskateV2 from '../components/v2/CoZiskateV2.astro';
 import SectionCoDelaAgentV2 from '../components/v2/SectionCoDelaAgentV2.astro';
 import CoOdNasDostanete from '../components/CoOdNasDostanete.astro';
 import NasRozdil from '../components/NasRozdil.astro';
 import SectionCoDostaneteV2 from '../components/v2/SectionCoDostaneteV2.astro';
+import SectionTelefonV3 from '../components/v3/SectionTelefonV3.astro';
+import SectionJakToFungujeV3 from '../components/v3/SectionJakToFungujeV3.astro';
 import SectionReference from '../components/SectionReference.astro';
 import SectionFooter from '../components/SectionFooter.astro';
 import PoptavkaPatickaSvetla from '../components/PoptavkaPatickaSvetla.astro';
@@ -30,12 +35,14 @@ const s = seoPages.home;
   ogTitle={s.ogTitle}
   ogDescription={s.ogDescription}
   ogImageAlt={s.ogImageAlt}
-  heroIntro
 >
   <JsonLd data={organizationGraph()} />
   <div class="hero-cover hero-cover--plain-em">
     <div class="hero-cover-pin">
-      <HeroStrip playLabel="Přehrát díly" playHref="/pribehy-z-trhu/" />
+      <div class="v3-desk"><HeroV3 /></div>
+      <div class="v3-mob">
+        <HeroStrip playLabel="Přehrát díly" playHref="/pribehy-z-trhu/" />
+      </div>
     </div>
     <SectionBuyersAgentHorizont
       videoSrc="/video/penthouse-nahled.mp4"
@@ -44,30 +51,37 @@ const s = seoPages.home;
       showPack={false}
     />
   </div>
-  <SectionCoDelameV2 />
+
+  <div class="v3-mob"><SectionCoDelameV2 /></div>
+  <div class="v3-desk"><SectionTelefonV3 /></div>
+  <div class="v3-desk"><SectionNaseRoleV3 /></div>
+  <div class="v3-desk"><SectionZastoupeniV3 /></div>
+  <div class="v3-desk"><SectionJakToFungujeV3 /></div>
+
   <div class="home-flow">
-    <div class="home-slot home-chat"><SectionCoDelaAgentV2 /></div>
-    <div class="home-slot home-zazemi"><CoOdNasDostanete /></div>
-    <div class="home-slot home-role">
+    <div class="home-slot home-chat v3-mob"><SectionCoDelaAgentV2 /></div>
+    <div class="home-slot home-zazemi v3-mob"><CoOdNasDostanete /></div>
+    <div class="home-slot home-role v3-mob">
       <NasRozdil videoSrc="/videos/motivace.mp4" poster="/videos/motivace-poster.jpg" layout="editorial" />
     </div>
-    <div class="home-slot home-role2"><SectionNaseRoleV2 /></div>
+    <div class="home-slot home-role2 v3-mob"><SectionNaseRoleV2 /></div>
     <div class="home-slot home-pribeh">
       <SectionNasPribeh
         ctaHref="/o-nas"
         ctaLabel="Více o nás"
       />
     </div>
-    <div class="home-slot home-manifest"><ManifestSection /></div>
-    <div class="home-slot home-compare">
+    <div class="home-slot home-manifest v3-mob"><ManifestSection /></div>
+    <div class="home-slot home-compare v3-mob">
       <SectionPorovnaniNakup ctaHref="#poptavka" />
     </div>
-    <div class="home-slot home-rozhodnuti"><SectionZastoupeniV2 showCompare /></div>
-    <div class="home-slot home-dostanete"><SectionCoDostaneteV2 /></div>
-    <div class="home-slot home-software"><CoZiskateV2 ctaHref="/klientsky-portal" /></div>
+    <div class="home-slot home-rozhodnuti v3-mob"><SectionZastoupeniV2 showCompare /></div>
+    <div class="home-slot home-dostanete v3-mob"><SectionCoDostaneteV2 /></div>
+    <div class="home-slot home-software v3-mob"><CoZiskateV2 ctaHref="/klientsky-portal" /></div>
     <div class="home-slot home-reference"><SectionReference /></div>
     <div class="home-slot home-kontakt">
       <PoptavkaPatickaSvetla
+        lines
         context="/"
         photoCol="820px"
         video="/images/agency/agent-pise.mp4"
@@ -80,6 +94,8 @@ const s = seoPages.home;
 </Layout>
 
 <style>
+  .v3-desk { display: none; }
+
   .hero-cover--plain-em :global(.hero-em) {
     text-decoration: none;
   }
@@ -93,15 +109,30 @@ const s = seoPages.home;
     display: contents;
   }
 
+  :global(#poptavka) { scroll-margin-top: 108px; }
+
+  @media (min-width: 1024px) {
+    .v3-desk { display: block; }
+    .v3-mob { display: none !important; }
+  }
+
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .hero-cover-pin:has([data-strip-modal]:not([hidden])),
+    .hero-cover-pin:has([data-v3-modal]:not([hidden])) {
+      z-index: 80;
+    }
+    .hero-cover :global(.bah) {
+      position: relative;
+      z-index: 1;
+    }
+  }
+
   @media (max-width: 1023px) {
-    .hero-cover :global(section.bah) {
-      background: #fff;
-    }
-    .hero-cover :global(.bah__viewport),
-    .hero-cover :global(.bah__video),
-    .hero-cover :global(.bah__cap) {
-      display: none;
-    }
+    :global(section.bah) { background: #fff; }
+    :global(.bah__viewport),
+    :global(.bah__video),
+    :global(.bah__cap) { display: none; }
+
     .home-flow {
       display: flex;
       flex-direction: column;
@@ -146,20 +177,6 @@ const s = seoPages.home;
     }
     .home-reference :global(.ref-cta:hover) {
       box-shadow: none;
-    }
-  }
-
-  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-    .hero-cover-pin {
-      position: sticky;
-      top: 0;
-    }
-    .hero-cover-pin:has([data-strip-modal]:not([hidden])) {
-      z-index: 80;
-    }
-    .hero-cover :global(.bah) {
-      position: relative;
-      z-index: 1;
     }
   }
 </style>

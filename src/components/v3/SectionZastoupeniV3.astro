@@ -1,0 +1,301 @@
+---
+---
+
+<section class="z3" aria-labelledby="z3-heading">
+  <h2 id="z3-heading" class="z3-title">Rozhodnutí za miliony si zaslouží<br />víc než jen dobrý pocit.</h2>
+  <div class="z3-left">
+    <div class="z3-pair">
+      <div>
+        <p class="z3-who">Vy</p>
+        <p class="z3-claim z3-claim--muted">Kupujete byt<br />párkrát za život.</p>
+      </div>
+      <div>
+        <p class="z3-who">My</p>
+        <p class="z3-claim">Developerský trh<br />řešíme každý den.</p>
+      </div>
+    </div>
+    <div class="z3-close">
+      <span class="z3-rule" aria-hidden="true"></span>
+      <p class="z3-end">
+        <img src="/images/arrow-1.svg" alt="" width="16" height="16" />
+        Stejný byt. <span>Jiný výsledek.</span>
+      </p>
+    </div>
+  </div>
+  <div class="z3-right">
+    <article class="z3-ad">
+      <div class="z3-photo">
+        <img
+          src="/images/agency/varta-inzerat.webp"
+          alt="Interiér bytu"
+          width="1200"
+          height="800"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="z3-badge">S&nbsp;námi −900&nbsp;000&nbsp;Kč</span>
+      </div>
+      <div class="z3-body">
+        <p class="z3-meta">3+kk · 78&nbsp;m² · 4.&nbsp;NP · Praha</p>
+        <p class="z3-old"><span class="z3-strike">10&nbsp;490&nbsp;000&nbsp;Kč podle ceníku</span></p>
+        <p class="z3-new">9&nbsp;590&nbsp;000&nbsp;Kč</p>
+        <p class="z3-note">Koupeno s&nbsp;námi v&nbsp;předprodeji, s&nbsp;vyjednanou slevou.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .z3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 72px;
+    row-gap: 72px;
+    align-items: center;
+    padding: 84px 100px 76px;
+    background: #000;
+    color: #fff;
+    font-family: 'Yellix', system-ui, sans-serif;
+    font-weight: 500;
+  }
+  .z3-title {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .z3-left {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    justify-self: start;
+    width: auto;
+    max-width: 100%;
+  }
+  .z3-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .z3-close {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .z3-rule {
+    width: 148px;
+    height: 1px;
+    background: #262626;
+  }
+  .z3-who,
+  .z3-claim,
+  .z3-end,
+  .z3-title,
+  .z3-meta,
+  .z3-old,
+  .z3-new,
+  .z3-note {
+    margin: 0;
+  }
+  .z3-who {
+    margin-bottom: 8px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .z3-claim {
+    font-size: 32px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .z3-claim--muted { color: rgba(255, 255, 255, 0.64); }
+  .z3-end {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .z3-end img {
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+  .z3-end span { color: rgba(255, 255, 255, 0.64); }
+  .z3-ad {
+    background: #141414;
+    color: #fff;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .z3-photo {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+  }
+  .z3-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .z3-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 7px 12px;
+    border-radius: 7px;
+    background: #2f6bed;
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .z3-body { padding: 18px 20px 16px; }
+  .z3-meta {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.62);
+  }
+  .z3-old {
+    margin-top: 8px;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.46);
+  }
+  .z3-strike {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 58%;
+    background-size: 100% 1px;
+  }
+  .z3-new {
+    margin-top: 4px;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #fff;
+    transform-origin: left center;
+  }
+  .z3-note {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #292929;
+    font-size: 13px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.58);
+  }
+  .z3.is-arm .z3-title,
+  .z3.is-arm .z3-left,
+  .z3.is-arm .z3-right {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .z3.is-play .z3-title {
+    animation: z3-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .z3.is-play .z3-left {
+    animation: z3-rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  }
+  .z3.is-play .z3-right {
+    animation: z3-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+  }
+  .z3.is-play .z3-strike {
+    animation: z3-strike 420ms cubic-bezier(0.16, 1, 0.3, 1) 0.75s both;
+  }
+  .z3.is-play .z3-new {
+    animation: z3-price 240ms ease 1.15s;
+  }
+  .z3.is-play .z3-badge {
+    animation: z3-badge 460ms cubic-bezier(0.22, 1.35, 0.36, 1) 1.45s;
+  }
+  @keyframes z3-rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes z3-strike {
+    from { background-size: 0% 1px; }
+    to { background-size: 100% 1px; }
+  }
+  @keyframes z3-price {
+    0%, 100% { transform: scale(1); }
+    45% { transform: scale(1.035); }
+  }
+  @keyframes z3-badge {
+    0% { transform: translateY(-8px); }
+    62% { transform: translateY(2px); }
+    100% { transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .z3.is-arm .z3-title,
+    .z3.is-arm .z3-left,
+    .z3.is-arm .z3-right,
+    .z3.is-play .z3-title,
+    .z3.is-play .z3-left,
+    .z3.is-play .z3-right,
+    .z3.is-play .z3-strike,
+    .z3.is-play .z3-new,
+    .z3.is-play .z3-badge {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 1280px) {
+    .z3 { column-gap: 48px; padding: 72px 64px 64px; }
+    .z3-title { font-size: 36px; }
+    .z3-claim { font-size: 28px; }
+    .z3-end { font-size: 22px; }
+    .z3-new { font-size: 28px; }
+  }
+  @media (max-width: 1100px) {
+    .z3 { grid-template-columns: 1fr; padding: 64px 40px; }
+    .z3-left { justify-self: start; width: auto; }
+    .z3-photo { height: 248px; }
+  }
+</style>
+
+<script>
+  const block = document.querySelector('.z3');
+  if (block instanceof HTMLElement && block.dataset.live !== '1') {
+    block.dataset.live = '1';
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let lastY = window.scrollY;
+      let lastT = performance.now();
+      let speed = 0;
+      let played = false;
+      if (block.getBoundingClientRect().top > window.innerHeight * 0.82) block.classList.add('is-arm');
+      const tryPlay = () => {
+        if (played) return;
+        const rect = block.getBoundingClientRect();
+        const view = window.innerHeight;
+        const entered = rect.top < view * 0.72 && rect.bottom > view * 0.2;
+        if (!entered) return;
+        if (!block.classList.contains('is-arm') || speed >= 2.2) {
+          block.classList.remove('is-arm');
+          played = true;
+          window.removeEventListener('scroll', onScroll);
+          return;
+        }
+        played = true;
+        window.removeEventListener('scroll', onScroll);
+        block.classList.add('is-play');
+      };
+      const onScroll = () => {
+        const now = performance.now();
+        const dt = Math.max(now - lastT, 1);
+        speed = Math.abs(window.scrollY - lastY) / dt;
+        lastY = window.scrollY;
+        lastT = now;
+        requestAnimationFrame(tryPlay);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      tryPlay();
+    }
+  }
+</script>

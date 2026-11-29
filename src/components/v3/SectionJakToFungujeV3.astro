@@ -1,0 +1,243 @@
+---
+const phases = [
+  {
+    tone: 'quiet',
+    eye: 'Začátek',
+    title: 'Poznáme se',
+    steps: [
+      { n: '01', title: 'Nezávazná konzultace', text: 'Ujasníme si, co hledáte a\u00a0jak vám můžeme pomoct.' },
+      { n: '02', title: 'Souhlas se spoluprací', text: 'Potvrdíte rozsah služeb a\u00a0začínáme.' },
+    ],
+  },
+  {
+    tone: 'blue',
+    eye: '3\u00a0měsíce spolupráce',
+    title: 'Hledáme, prověřujeme, jednáme',
+    steps: [
+      { n: '03', title: 'Hledáme pro vás', text: 'Průběžně, přes klientský portál.' },
+      { n: '04', title: 'Prohlídky a prověření', text: 'Chodíme s\u00a0vámi na místo.' },
+      { n: '05', title: 'Vyjednávání', text: 'Jdeme s\u00a0vámi k\u00a0developerovi.' },
+    ],
+  },
+  {
+    tone: 'quiet',
+    eye: 'Koupě',
+    title: 'Bezpečně k\u00a0podpisu',
+    steps: [
+      { n: '06', title: 'Rezervace a koupě', text: 'Provedeme vás smlouvami až k\u00a0podpisu.' },
+    ],
+  },
+];
+---
+
+<section class="jf" aria-labelledby="jf-heading" data-jf>
+  <div class="jf-wrap">
+    <header class="jf-head">
+      <div>
+        <p class="jf-eye">Jak to funguje</p>
+        <h2 id="jf-heading">Od konzultace<br />k&nbsp;podpisu</h2>
+      </div>
+      <p class="jf-lead">Celý nákup s&nbsp;vámi projdeme krok za krokem. Vy rozhodujete, my hlídáme trh, jednáme a&nbsp;kontrolujeme.</p>
+    </header>
+
+    <div class="jf-phases">
+      {phases.map((phase) => (
+        <article class:list={['jf-phase', phase.tone === 'blue' && 'jf-phase--blue']} data-jf-phase>
+          <p class="jf-phase-eye">{phase.eye}</p>
+          <h3>{phase.title}</h3>
+          <ol>
+            {phase.steps.map((step) => (
+              <li>
+                <span>{step.n}</span>
+                <div>
+                  <b>{step.title}</b>
+                  <p>{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </article>
+      ))}
+    </div>
+
+    <footer class="jf-foot">
+      <a class="jf-cta" href="#poptavka">
+        <img src="/images/arrow-1.svg" alt="" width="12" height="12" />
+        Domluvit konzultaci
+      </a>
+    </footer>
+  </div>
+</section>
+
+<style>
+  .jf {
+    padding: 120px 100px;
+    background: #fff;
+    color: #000;
+    font-family: 'Yellix', system-ui, sans-serif;
+    font-weight: 500;
+  }
+  .jf-wrap {
+    max-width: 1240px;
+    margin-inline: auto;
+  }
+  .jf-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    align-items: end;
+    gap: 40px;
+  }
+  .jf-eye,
+  .jf-phase-eye {
+    margin: 0 0 16px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.55);
+  }
+  .jf h2 {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+  .jf-lead {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #6e6e73;
+  }
+  .jf-phases {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: stretch;
+    margin-top: 80px;
+  }
+  .jf-phase {
+    padding: 34px 32px 36px;
+    background: #f5f5f7;
+  }
+  .jf-phase--blue { background: #eef4ff; }
+  .jf-phase-eye { letter-spacing: 0.12em; }
+  .jf-phase h3 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .jf-phase--blue .jf-phase-eye,
+  .jf-phase--blue h3 { color: #0a4fb3; }
+  .jf-phase ol {
+    margin: 36px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .jf-phase li {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-items: start;
+    padding: 16px 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .jf-phase--blue li { border-top-color: rgba(10, 79, 179, 0.15); }
+  .jf-phase li span {
+    padding-top: 3px;
+    color: rgba(0, 0, 0, 0.4);
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .jf-phase--blue li span { color: #5b6b85; }
+  .jf-phase li b {
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .jf-phase li p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #6e6e73;
+  }
+  .jf-foot {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 70px;
+  }
+  .jf-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: #000;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .jf-cta:hover { opacity: 0.85; }
+  .jf-cta img {
+    display: block;
+    flex: none;
+    width: 12px;
+    height: 12px;
+  }
+
+  .jf-phase.is-wait:not(.is-in) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .jf-phase.is-in {
+    animation: jf-in 400ms ease both;
+  }
+  .jf-phase:nth-child(2).is-in { animation-delay: 100ms; }
+  .jf-phase:nth-child(3).is-in { animation-delay: 200ms; }
+  @keyframes jf-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (max-width: 1279px) {
+    .jf h2 { font-size: 36px; }
+    .jf-phase h3 { font-size: 28px; }
+  }
+  @media (max-width: 1100px) {
+    .jf { padding-inline: 40px; }
+    .jf-head { grid-template-columns: 1fr; gap: 20px; }
+    .jf-phase { padding: 28px 22px 30px; }
+    .jf-phase li { grid-template-columns: 32px minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .jf-phase.is-wait,
+    .jf-phase.is-in { animation: none; opacity: 1; transform: none; }
+  }
+</style>
+
+<script>
+  function initFaze() {
+    const root = document.querySelector('[data-jf]');
+    if (!root || root.hasAttribute('data-jf-inited')) return;
+    root.setAttribute('data-jf-inited', '');
+    const nodes = [...root.querySelectorAll('[data-jf-phase]')];
+    if (!nodes.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    nodes.forEach((node) => node.classList.add('is-wait'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.28 });
+    nodes.forEach((node) => io.observe(node));
+  }
+
+  initFaze();
+  document.addEventListener('astro:page-load', initFaze);
+</script>

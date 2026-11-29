@@ -1,0 +1,342 @@
+---
+---
+
+<section class="hv3" data-hero-v3 aria-label="Úvod">
+  <div class="hv3-film hero-strip-film">
+    <div class="hv3-media video-decorative-wrap" data-cover-managed>
+      <video
+        class="hv3-video"
+        data-v3-loop
+        data-decorative-autoplay
+        data-src="/videos/agentprokupujici.mp4"
+        src="/videos/agentprokupujici.mp4"
+        poster="/video/hero-poster.jpg"
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        disablepictureinpicture
+        disableremoteplayback
+      ></video>
+      <div class="hv3-shade hv3-shade-top"></div>
+      <div class="hv3-shade hv3-shade-mid"></div>
+    </div>
+
+    <div class="hv3-copy">
+      <p class="hv3-eye">Agentura pro kupující</p>
+      <h1>
+        <span class="hv3-a">Zastupujeme kupující</span>
+        <span class="hv3-b hv3-dim">na developerském trhu</span>
+      </h1>
+      <p class="hv3-sr">Sledujeme trh, vybíráme vhodné jednotky a&nbsp;jednáme s&nbsp;developerem na vaší straně.</p>
+      <div class="hv3-actions">
+        <button type="button" class="hv3-watch" data-v3-play>
+          <svg width="7" height="8" viewBox="0 0 9 11" aria-hidden="true"><path d="M.7.5v10L8.3 5.5.7.5z" fill="currentColor" /></svg>
+          Přehrát video
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hv3-modal" data-v3-modal hidden>
+    <button type="button" class="hv3-modal-backdrop" data-v3-close aria-label="Zavřít video"></button>
+    <div class="hv3-modal-panel" role="dialog" aria-modal="true" aria-label="Agentura pro kupující">
+      <button type="button" class="hv3-modal-close" data-v3-close>Zavřít</button>
+      <video
+        class="hv3-modal-video"
+        data-v3-feature
+        poster="/videos/epizoda-0-poster.jpg"
+        controls
+        playsinline
+        webkit-playsinline
+        preload="metadata"
+      ></video>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hv3 {
+    background: #fff;
+    color: #000;
+    font-family: 'Yellix', system-ui, sans-serif;
+    font-weight: 500;
+  }
+  .hv3-film {
+    position: relative;
+    height: clamp(644px, calc(100vh - 156px), 784px);
+    overflow: hidden;
+    background: #111;
+  }
+  .hv3-media,
+  .hv3-video,
+  .hv3-shade {
+    position: absolute;
+    inset: 0;
+  }
+  .hv3-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: contrast(1.04) saturate(1.04);
+  }
+  .hv3-video::-webkit-media-controls,
+  .hv3-video::-webkit-media-controls-start-playback-button {
+    display: none !important;
+    -webkit-appearance: none;
+  }
+  .hv3-shade { pointer-events: none; }
+  .hv3-shade-top {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.42), transparent 22%);
+  }
+  .hv3-shade-mid {
+    background: radial-gradient(ellipse 52% 42% at 50% 48%, rgba(0, 0, 0, 0.38), transparent 72%);
+  }
+
+  .hv3-copy {
+    position: absolute;
+    top: 56%;
+    right: 40px;
+    left: 40px;
+    z-index: 1;
+    color: #fff;
+    text-align: center;
+  }
+  .hv3-eye {
+    margin: 0 0 18px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .hv3-copy h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(54px, 4.8vw, 68px);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.06;
+  }
+  .hv3-copy h1 span { display: block; }
+  .hv3-dim {
+    margin-top: 6px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.62em;
+    letter-spacing: -0.02em;
+  }
+  .hv3-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .hv3-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 34px;
+  }
+  .hv3-watch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 14px 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .hv3-watch:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.55);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hv3-eye {
+      animation: hv3-eye-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+    .hv3-a {
+      animation: hv3-from-left 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.06s backwards;
+    }
+    .hv3-b {
+      animation: hv3-from-right 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
+    }
+    .hv3-watch {
+      animation: hv3-play-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.62s backwards;
+    }
+  }
+  @keyframes hv3-eye-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes hv3-from-left {
+    from { opacity: 0; transform: translate3d(-72px, 0, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes hv3-from-right {
+    from { opacity: 0; transform: translate3d(92px, 0, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes hv3-play-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .hv3-modal[hidden] { display: none; }
+  .hv3-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+  }
+  .hv3-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: rgba(0, 0, 0, 0.78);
+    cursor: pointer;
+  }
+  .hv3-modal-panel {
+    position: relative;
+    z-index: 1;
+    width: min(100%, min(420px, 92vw));
+    max-height: min(86vh, 820px);
+    background: #000;
+  }
+  .hv3-modal-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: min(86vh, 820px);
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    background: #000;
+  }
+  .hv3-modal-close {
+    position: absolute;
+    top: -2rem;
+    right: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .hv3-modal-close:hover { opacity: 0.7; }
+</style>
+
+<script>
+  import { bindHeroLoop } from '../../scripts/hero-loop';
+
+  function initHeroV3() {
+    const root = document.querySelector('[data-hero-v3]');
+    if (!root || root.hasAttribute('data-v3-ready')) return;
+    root.setAttribute('data-v3-ready', '');
+
+    const video = root.querySelector('[data-v3-loop]');
+    const film = root.querySelector('.hv3-media');
+    let loop = null;
+    if (video instanceof HTMLVideoElement && film) {
+      video.setAttribute('data-loop-owned', '');
+      loop = bindHeroLoop(video, {
+        host: film,
+        markHost: film,
+        eager: true,
+        clickToPause: false,
+      });
+    }
+
+    const modal = root.querySelector('[data-v3-modal]');
+    const featureEl = root.querySelector('[data-v3-feature]');
+    const feature = featureEl instanceof HTMLVideoElement ? featureEl : null;
+    const openModal = () => {
+      if (!modal || !feature) return;
+      loop?.pause();
+      if (!feature.getAttribute('src')) {
+        feature.setAttribute('src', '/videos/epizoda-0-720.mp4');
+        feature.load();
+      }
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      try { feature.currentTime = 0; } catch (e) {}
+      const play = feature.play();
+      if (play && typeof play.catch === 'function') play.catch(() => {});
+    };
+    const closeModal = () => {
+      if (!modal || modal.hidden) return;
+      feature?.pause();
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      loop?.play();
+    };
+    root.querySelector('[data-v3-play]')?.addEventListener('click', openModal);
+    root.querySelectorAll('[data-v3-close]').forEach((btn) => btn.addEventListener('click', closeModal));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeModal();
+    });
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const lineA = root.querySelector('.hv3-a');
+      const lineB = root.querySelector('.hv3-b');
+      const eye = root.querySelector('.hv3-eye');
+      const play = root.querySelector('.hv3-watch');
+      let frame = 0;
+      const applyExit = () => {
+        frame = 0;
+        const gone = Math.min(Math.max(-root.getBoundingClientRect().top, 0), 220);
+        if (gone === 0) {
+          lineA.style.transform = '';
+          lineA.style.opacity = '';
+          lineB.style.transform = '';
+          lineB.style.opacity = '';
+          eye.style.opacity = '';
+          play.style.opacity = '';
+          if (video instanceof HTMLElement) video.style.transform = '';
+          return;
+        }
+        const p = gone / 220;
+        lineA.style.transform = `translate3d(${(-84 * p).toFixed(2)}px,0,0)`;
+        lineA.style.opacity = (1 - p).toFixed(3);
+        lineB.style.transform = `translate3d(${(96 * p).toFixed(2)}px,0,0)`;
+        lineB.style.opacity = (1 - p).toFixed(3);
+        eye.style.opacity = (1 - p).toFixed(3);
+        play.style.opacity = (1 - p).toFixed(3);
+        if (video instanceof HTMLElement) {
+          const zoom = Math.min(gone / 520, 1);
+          video.style.transform = `scale(${(1 + 0.045 * zoom).toFixed(4)})`;
+        }
+      };
+      window.addEventListener('scroll', () => {
+        if (frame) return;
+        frame = requestAnimationFrame(applyExit);
+      }, { passive: true });
+    }
+  }
+
+  initHeroV3();
+  document.addEventListener('astro:page-load', initHeroV3);
+</script>

@@ -1,0 +1,905 @@
+---
+const project = '/images/agency/vyjednavani.webp';
+const avatar = '/images/agency/profilovka_cista_svetle_seda_1080.jpg';
+const laptop = '/images/portal-laptop-tmavy-2000.webp';
+
+const chapters = [
+  {
+    n: '01',
+    eye: 'Předprodeje',
+    title: 'Přednostní přístup k\u00a0novým projektům',
+    text: 'O\u00a0projektech víme dřív, než jdou do prodeje. Naši klienti jsou na priority listu a\u00a0dostávají předprodejní podmínky.',
+    items: ['Priority list pro naše klienty', 'Předprodejní ceny a podmínky'],
+  },
+  {
+    n: '02',
+    eye: 'Vlastní software',
+    title: 'Náš software a\u00a0data plně k\u00a0dispozici',
+    text: 'Díky vlastním technologiím máme neustálý přehled o\u00a0trhu. Stejné informace zpřístupňujeme i\u00a0vám.',
+    items: ['Upozornění na zlevněné projekty', 'Porovnání ceny s\u00a0trhem u\u00a0každého bytu'],
+  },
+  {
+    n: '03',
+    eye: 'Vyjednávání',
+    title: 'Silnější pozice u\u00a0každého jednání',
+    text: 'Víme, kde má developer prostor ustoupit. Jednáme o\u00a0ceně, platebním kalendáři i\u00a0parkování a\u00a0vy rozhodujete, jestli nabídku přijmete.',
+    items: ['Sleva z ceníku', 'Platební kalendář 10\u00a0/\u00a090', 'Parkování a sklep v ceně'],
+  },
+  {
+    n: '04',
+    eye: 'Náš tým',
+    title: 'Tým, který zná developerský trh',
+    text: 'Honza je váš hlavní kontakt po celou dobu. Když je potřeba, zapojí se právník, datový analytik i\u00a0další lidé z\u00a0našeho týmu.',
+    items: ['Osobní konzultant od první schůzky po podpis', 'Právník pro kontrolu smluv', 'Data a analýzy trhu'],
+  },
+];
+---
+
+<section class="tel" id="spoluprace" aria-labelledby="tel-heading">
+  <div class="tel-wrap">
+    <header class="tel-head">
+      <div>
+        <p class="tel-eye">Co dostanete</p>
+        <h2 id="tel-heading">Výhody, které běžný kupující nemá</h2>
+      </div>
+      <p>Přístup k&nbsp;našim datům, kontaktům a&nbsp;zkušenostem z&nbsp;developerského trhu.</p>
+    </header>
+
+    <div class="tel-list">
+      <article class="row">
+        <div class="row-copy">
+          <p class="tel-eye">{chapters[0].n} · {chapters[0].eye}</p>
+          <h3>{chapters[0].title}</h3>
+          <p class="ch-text">{chapters[0].text}</p>
+          <ul>
+            {chapters[0].items.map((item) => (
+              <li><span aria-hidden="true">↘</span>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="row-demo">
+          <div class="note" data-demo="notice">
+            <span class="note-back note-back--a" aria-hidden="true"></span>
+            <span class="note-back note-back--b" aria-hidden="true"></span>
+            <article class="card">
+              <div class="card-top">
+                <span class="card-mark" aria-hidden="true">R</span>
+                <p class="card-who"><b>REAMAR · Priority List</b><time>teď</time></p>
+              </div>
+              <p class="card-msg">Nový projekt v&nbsp;Praze 5 jde do předprodeje. <em class="prio">Máte přístup jako první.</em></p>
+              <img class="card-photo" src={project} alt="" width="800" height="520" />
+            </article>
+          </div>
+        </div>
+      </article>
+
+      <article class="row row--swap">
+        <div class="row-copy">
+        <p class="tel-eye">{chapters[1].n} · {chapters[1].eye}</p>
+        <h3>{chapters[1].title}</h3>
+        <p class="ch-text">{chapters[1].text}</p>
+        <ul>
+          <li><span aria-hidden="true">↘</span>Upozornění na zlevněné projekty</li>
+          <li><span aria-hidden="true">↘</span>{chapters[1].items[1]}</li>
+          <li>
+            <span aria-hidden="true">↘</span>
+            Čtvrtletní report
+            <a class="report-link" href="https://www.reamar.cz/prazsky-rezidencni-trh" target="_blank" rel="noopener noreferrer">Pražský rezidenční trh Q3/2026 ↗</a>
+          </li>
+        </ul>
+        <p class="proof-links">
+          <a class="proof-portal" href="/klientsky-portal">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.2"></circle>
+              <path d="M5.4 19.2c.7-3.3 3.3-5.1 6.6-5.1s5.9 1.8 6.6 5.1"></path>
+            </svg>
+            Prohlédnout klientský portál
+          </a>
+          <a href="/docs/ukazka-reportu-zlevnene-projekty.pdf">Zlevněné projekty (PDF)</a>
+        </p>
+        </div>
+        <div class="row-demo">
+          <div class="lap" data-demo="market">
+            <img src={laptop} alt="Klientský portál na laptopu" width="2000" height="1261" />
+            <span class="map-pin" aria-hidden="true"></span>
+            <article class="glass">
+              <div class="glass-top">
+                <span class="glass-mark" aria-hidden="true">R</span>
+                <p class="glass-who"><b>REAMAR · Zlevněný projekt</b><time>teď</time></p>
+              </div>
+              <p>Byt, který jste si ukládal, je o&nbsp;630&nbsp;000&nbsp;Kč levnější.</p>
+              <div class="glass-chart">
+                <svg viewBox="0 0 220 28" aria-hidden="true">
+                  <polyline class="drop" pathLength="1" points="0,6 120,6 142,20 220,20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+                </svg>
+                <p><s>10&nbsp;490&nbsp;000</s> <b>9&nbsp;860&nbsp;000&nbsp;Kč</b> <span class="delta">−6&nbsp;%</span></p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="row-copy">
+          <p class="tel-eye">{chapters[2].n} · {chapters[2].eye}</p>
+          <h3>{chapters[2].title}</h3>
+          <p class="ch-text">{chapters[2].text}</p>
+          <ul>
+            {chapters[2].items.map((item) => (
+              <li><span aria-hidden="true">↘</span>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="row-demo">
+          <article class="card" data-demo="deal">
+            <div class="card-top">
+              <img class="card-avatar" src={avatar} alt="" width="44" height="44" />
+              <p class="card-who"><b>Honza Vitvera</b><time>teď</time></p>
+            </div>
+            <p class="card-msg">U&nbsp;toho 4+kk v&nbsp;Karlíně jsem s&nbsp;developerem domluvil slevu 4&nbsp;%. Podmínkou je podpis do 14&nbsp;dnů.</p>
+            <div class="card-tiles">
+              <p class="deal-tile"><small>Sleva</small><b>−4&nbsp;%</b><svg class="deal-ok" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3.5 8.2 6.4 11.1 12.5 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></p>
+              <p class="deal-tile"><small>Platnost</small><b>14&nbsp;dní</b></p>
+            </div>
+            <div class="card-actions">
+              <a class="card-go" href="#poptavka">Připravit rezervaci</a>
+              <a class="card-soft" href="#poptavka">Probrat</a>
+            </div>
+          </article>
+        </div>
+      </article>
+
+      <article class="row row--swap">
+        <div class="row-copy">
+          <p class="tel-eye">{chapters[3].n} · {chapters[3].eye}</p>
+          <h3>{chapters[3].title}</h3>
+          <p class="ch-text">{chapters[3].text}</p>
+          <ul>
+            {chapters[3].items.map((item) => (
+              <li><span aria-hidden="true">↘</span>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="row-demo">
+          <div class="ph" data-demo="chat">
+            <div class="ph-bezel">
+              <div class="ph-screen">
+                <div class="ph-status" aria-hidden="true">
+                  <span class="ph-clock">9:41</span>
+                  <span class="ph-sys">
+                    <svg viewBox="0 0 17 11" width="16" height="11"><rect x="0" y="7.2" width="3" height="3.8" rx="0.7" /><rect x="4.7" y="4.6" width="3" height="6.4" rx="0.7" /><rect x="9.4" y="2.2" width="3" height="8.8" rx="0.7" /><rect x="14" y="0" width="3" height="11" rx="0.7" /></svg>
+                    <svg viewBox="0 0 16 11" width="15" height="11"><path fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" d="M1.4 4.15a8.4 8.4 0 0 1 13.2 0" /><path fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" d="M3.9 6.55a5 5 0 0 1 8.2 0" /><circle cx="8" cy="9.35" r="1.15" /></svg>
+                    <svg viewBox="0 0 26 11" width="24" height="11"><rect x="0.6" y="0.6" width="21" height="9.8" rx="2.3" fill="none" stroke="currentColor" stroke-width="1.1" /><rect x="22.4" y="3.5" width="1.5" height="4" rx="0.6" /><rect x="2.1" y="2.1" width="16.2" height="6.8" rx="1.15" /></svg>
+                  </span>
+                </div>
+                <span class="ph-island" aria-hidden="true"></span>
+                <div class="ph-chat">
+                  <header class="ph-head">
+                    <img src={avatar} alt="" width="32" height="32" />
+                    <b>Honza Vitvera</b>
+                    <span>4+kk Karlín</span>
+                  </header>
+                  <div class="ph-log">
+                    <div class="ph-thread">
+                      <p class="ph-time">Dnes 14:32</p>
+                      <div class="ph-msg is-tail">
+                        <p class="bub">Slevu 4&nbsp;% máme potvrzenou. Smlouvu už má náš právník.<svg class="bub-tail" viewBox="0 0 12 15" aria-hidden="true"><path d="M12 0c0 5.2-1.6 8.4-5.4 11.2C4.4 12.6 2.2 14 0 15c2.6-.2 5.2-1.5 7-3.2C9.6 9.2 12 5.2 12 0z" /></svg></p>
+                      </div>
+                      <div class="ph-msg ph-msg--me is-tail">
+                        <p class="bub bub-me">Super. A&nbsp;jak vychází cena ve srovnání s&nbsp;okolím?<svg class="bub-tail" viewBox="0 0 12 15" aria-hidden="true"><path d="M12 0c0 5.2-1.6 8.4-5.4 11.2C4.4 12.6 2.2 14 0 15c2.6-.2 5.2-1.5 7-3.2C9.6 9.2 12 5.2 12 0z" /></svg></p>
+                      </div>
+                      <div class="ph-stack">
+                        <div class="ph-msg">
+                          <p class="bub">Analytik to prověřil. Po slevě jsme 6&nbsp;% pod mediánem lokality.</p>
+                        </div>
+                        <div class="ph-msg is-tail">
+                          <p class="bub">Právník ještě upravil dvě ustanovení ve smlouvě. Můžeme k&nbsp;podpisu.<svg class="bub-tail" viewBox="0 0 12 15" aria-hidden="true"><path d="M12 0c0 5.2-1.6 8.4-5.4 11.2C4.4 12.6 2.2 14 0 15c2.6-.2 5.2-1.5 7-3.2C9.6 9.2 12 5.2 12 0z" /></svg></p>
+                        </div>
+                      </div>
+                      <div class="ph-msg ph-msg--me is-tail">
+                        <p class="bub bub-me">Skvělé, díky!<svg class="bub-tail" viewBox="0 0 12 15" aria-hidden="true"><path d="M12 0c0 5.2-1.6 8.4-5.4 11.2C4.4 12.6 2.2 14 0 15c2.6-.2 5.2-1.5 7-3.2C9.6 9.2 12 5.2 12 0z" /></svg></p>
+                        <p class="ph-deliv">Doručeno</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ph-compose" aria-hidden="true">
+                    <span class="ph-plus">+</span>
+                    <span class="ph-field">
+                      <span>Zpráva</span>
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><rect x="5.6" y="1.2" width="4.8" height="7.4" rx="2.4" /><path d="M3.4 7.4a4.6 4.6 0 0 0 9.2 0M8 12v2.2" /></svg>
+                    </span>
+                  </div>
+                </div>
+                <span class="ph-home" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .tel {
+    --tel-bar: 108px;
+    padding: 168px 0 40px;
+    background: #f1f1f1;
+    color: #000;
+    font-family: 'Yellix', system-ui, sans-serif;
+    font-weight: 500;
+    scroll-margin-top: var(--tel-bar);
+  }
+  .tel-wrap { max-width: none; }
+  .tel-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin: 0;
+    padding: 0 max(100px, calc((100% - 1240px) / 2));
+    text-align: center;
+  }
+  .tel-eye {
+    margin: 0 0 16px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.55);
+  }
+  .tel-head h2 {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+  .tel-head > p {
+    margin: 0;
+    max-width: 42ch;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #6e6e73;
+  }
+  .tel-list > .row:first-child { padding-top: 148px; }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 88px;
+    align-items: center;
+    padding: 96px max(100px, calc((100% - 1240px) / 2));
+  }
+  .row + .row {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+  }
+  .row--swap .row-demo { order: -1; }
+  .row--swap .row-copy { margin-left: auto; }
+  .row-copy { max-width: 520px; }
+  .row-demo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+  .row h3 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .ch-text {
+    margin: 18px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #6e6e73;
+  }
+  .row ul {
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .row li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid #e1e1e4;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .row li span { color: #0a4fb3; }
+  .row li a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .row li a:hover { color: #0a4fb3; }
+  .row li a.report-link {
+    display: inline-flex;
+    align-items: center;
+    color: #6e6e73;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .row li a.report-link:hover,
+  .row li a.report-link:focus,
+  .row li a.report-link:visited,
+  .row li a.report-link:active {
+    color: #6e6e73;
+    text-decoration: underline;
+  }
+  .proof-links {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 24px;
+    margin: 22px 0 0;
+  }
+  .proof-links a {
+    display: inline-flex;
+    align-items: center;
+    color: #0a4fb3;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    background: none;
+    border: 0;
+  }
+  .proof-links a:hover,
+  .proof-links a:focus,
+  .proof-links a:visited,
+  .proof-links a:active {
+    color: #0a4fb3;
+    text-decoration: none;
+  }
+  .proof-portal {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .proof-portal svg {
+    display: block;
+    flex: none;
+    width: 15px;
+    height: 15px;
+  }
+
+  .note {
+    position: relative;
+    width: min(400px, 100%);
+    margin-inline: auto;
+  }
+  .note-back {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .note-back--a { transform: translateY(7px) scale(0.975); }
+  .note-back--b { transform: translateY(14px) scale(0.95); }
+  .note .card { position: relative; z-index: 1; width: 100%; margin-inline: 0; }
+  .glass { transform-origin: 50% 100%; }
+  .card[data-demo='deal'] { transform-origin: 50% 80%; }
+  .prio { font-style: normal; }
+  .note.is-in .prio { color: #2f6bed; transition-delay: 480ms; }
+  .lap.is-in .glass-chart,
+  .lap.is-in .delta { color: #1a7f4b; }
+  .card.is-in .deal-tile { background: #e7eefe; transition-delay: 200ms; }
+  .card.is-in .deal-tile:nth-child(2) { transition-delay: 340ms; }
+  .card.is-in .deal-tile b { color: #2f6bed; transition-delay: 200ms; }
+  .card.is-in .deal-tile:nth-child(2) b { transition-delay: 340ms; }
+  .card.is-in .deal-ok { opacity: 1; transition-delay: 420ms; }
+  .card.is-live .card-go { background: #ececef; color: #1c1c1e; }
+  .card {
+    width: min(400px, 100%);
+    margin-inline: auto;
+    padding: 14px 16px 16px;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  }
+  .card-top,
+  .glass-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .glass-top { gap: 8px; }
+  .card-mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 10px;
+    background: #2f6bed;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .card-avatar {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .card-who,
+  .glass-who {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+  }
+  .card-who b,
+  .glass-who b {
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .card-who time,
+  .glass-who time {
+    flex: none;
+    color: rgba(0, 0, 0, 0.45);
+    font-size: 12px;
+    font-style: normal;
+  }
+  .card-msg {
+    margin: 10px 0 0;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .card-photo {
+    display: block;
+    width: 100%;
+    height: 156px;
+    margin-top: 12px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+  .card-tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .card-tiles p {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f5f5f7;
+  }
+  .deal-tile { position: relative; }
+  .deal-ok {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 16px;
+    height: 16px;
+    color: #2f6bed;
+    opacity: 0;
+  }
+  .deal-ok path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .card-tiles small {
+    display: block;
+    color: rgba(0, 0, 0, 0.45);
+    font-size: 11px;
+    line-height: 1.2;
+  }
+  .card-tiles b {
+    display: block;
+    margin-top: 3px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.1;
+  }
+  .card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .card-actions a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1;
+    text-decoration: none;
+  }
+  .card-go { background: #2f6bed; color: #fff; }
+  .card-soft { background: #f2f2f7; color: #000; }
+  .card-go:hover,
+  .card-soft:hover { opacity: 0.86; }
+
+  .lap {
+    position: relative;
+    width: min(600px, 100%);
+    margin-inline: auto;
+  }
+  .lap img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .map-pin {
+    position: absolute;
+    left: 63.8%;
+    top: 47.3%;
+    z-index: 1;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    border-radius: 50%;
+    border: 2px solid #2f6bed;
+    background: transparent;
+    box-shadow: 0 0 0 5px rgba(47, 107, 237, 0.28);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .glass {
+    position: absolute;
+    top: 8.4%;
+    right: 11.4%;
+    width: 210px;
+    max-width: 40%;
+    padding: 8px 10px 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.84);
+    color: #000;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+  }
+  .glass-mark {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    flex: none;
+    border-radius: 5px;
+    background: #2f6bed;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .glass-who b { font-size: 10px; }
+  .glass-who time { font-size: 9px; }
+  .glass > p {
+    margin: 5px 0 0;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  .glass-chart { margin-top: 6px; color: #2f6bed; }
+  .glass-chart svg { display: block; width: 100%; height: 20px; }
+  .drop { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .glass-chart p {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin: 2px 0 0;
+    font-size: 9px;
+    line-height: 1.2;
+  }
+  .glass-chart s { color: rgba(0, 0, 0, 0.4); }
+  .glass-chart b { color: #000; font-size: 12px; font-weight: 600; }
+  .glass-chart span { display: inline-block; margin-left: auto; color: #2f6bed; font-weight: 600; }
+
+  .ph {
+    width: 270px;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+  .ph-bezel {
+    box-sizing: border-box;
+    height: 556px;
+    padding: 8px;
+    border-radius: 42px;
+    background: #0c0c0e;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+  }
+  .ph-screen {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 34px;
+    background: #fff;
+    color: #000;
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 400;
+  }
+  .ph-status {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 32px;
+    padding: 10px 14px 0 18px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .ph-sys {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .ph-sys svg { display: block; fill: currentColor; }
+  .ph-island {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    z-index: 4;
+    width: 72px;
+    height: 20px;
+    border-radius: 14px;
+    background: #000;
+    transform: translateX(-50%);
+  }
+  .ph-chat {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 38px 10px 18px;
+  }
+  .ph-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0 7px;
+    border-bottom: 0.5px solid rgba(0, 0, 0, 0.1);
+  }
+  .ph-head img {
+    display: block;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .ph-head b,
+  .ph-head span { display: block; text-align: center; }
+  .ph-head b {
+    margin-top: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .ph-head span {
+    margin-top: 1px;
+    color: #8e8e93;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  .ph-log {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding: 7px 8px 2px;
+  }
+  .ph-thread { display: flex; flex-direction: column; }
+  .ph-time,
+  .ph-deliv {
+    margin: 0;
+    color: #8e8e93;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .ph-time { margin: 1px 0 8px; text-align: center; }
+  .ph-deliv { margin-top: 3px; text-align: right; font-size: 10px; }
+  .ph-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin-top: 8px;
+  }
+  .ph-thread > .ph-msg { margin-top: 8px; }
+  .ph-stack .ph-msg { margin-top: 0; }
+  .ph-msg { align-self: flex-start; width: fit-content; max-width: 86%; }
+  .ph-msg--me { align-self: flex-end; }
+  .bub {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0;
+    padding: 5px 9px;
+    border-radius: 16px;
+    background: #e9e9eb;
+    color: #000;
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+  }
+  .bub-me { background: #0a84ff; color: #fff; }
+  .ph-stack .ph-msg:first-child .bub { border-bottom-left-radius: 6px; }
+  .bub-tail {
+    position: absolute;
+    bottom: 0;
+    width: 11px;
+    height: 14px;
+    pointer-events: none;
+  }
+  .ph-msg:not(.ph-msg--me) .bub-tail { left: -5px; fill: #e9e9eb; }
+  .ph-msg--me .bub-tail { right: -5px; fill: #0a84ff; transform: scaleX(-1); }
+  .ph-compose {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 2px 16px;
+  }
+  .ph-plus {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    flex: none;
+    border: 1px solid #e3e3e8;
+    border-radius: 50%;
+    color: #c7c7cc;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .ph-field {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    height: 32px;
+    padding: 0 11px 0 12px;
+    border: 1px solid #ececf1;
+    border-radius: 16px;
+    color: #aeaeb2;
+    font-size: 13px;
+    line-height: 1;
+  }
+  .ph-field svg { display: block; color: #aeaeb2; }
+  .ph-home {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    z-index: 2;
+    width: 96px;
+    height: 4px;
+    border-radius: 4px;
+    background: #111;
+    transform: translateX(-50%);
+  }
+
+  @media (max-width: 1279px) {
+    .tel-head h2 { font-size: 36px; }
+    .row h3 { font-size: 28px; }
+  }
+  @media (max-width: 1100px) {
+    .tel-head { gap: 14px; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .prio,
+    .glass-chart,
+    .delta,
+    .deal-tile,
+    .deal-tile b,
+    .deal-ok {
+      transition: color 680ms cubic-bezier(0.16, 1, 0.3, 1), background-color 680ms cubic-bezier(0.16, 1, 0.3, 1), opacity 420ms ease;
+    }
+  }
+</style>
+
+<script>
+  const EASE = 'cubic-bezier(0.22, 0.85, 0.18, 1)';
+
+  function initTelLive() {
+    const root = document.querySelector('.tel');
+    if (!root || root.hasAttribute('data-live')) return;
+    root.setAttribute('data-live', '');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const demos = [...root.querySelectorAll('[data-demo]')];
+    const seen = new WeakSet();
+
+    const paint = (el, amount) => {
+      const eased = amount;
+      el.style.opacity = String(eased);
+      if (eased >= 1) {
+        el.style.transform = '';
+        return;
+      }
+      const y = Math.round((1 - eased) * 64);
+      const scale = (0.92 + eased * 0.08).toFixed(3);
+      el.style.transform = `translateY(${y}px) scale(${scale})`;
+    };
+
+    const actNotice = (el) => {
+      el.classList.add('is-in');
+    };
+
+    const actMarket = (el) => {
+      el.classList.add('is-in');
+      const pin = el.querySelector('.map-pin');
+      pin.animate([
+        { opacity: 0.9, transform: 'scale(0.6)' },
+        { opacity: 0, transform: 'scale(2.2)' },
+      ], { duration: 700, easing: EASE });
+    };
+
+    const actDeal = (el) => {
+      el.classList.add('is-in');
+      const stroke = el.querySelector('.deal-ok path');
+      stroke.animate([
+        { strokeDashoffset: 1 },
+        { strokeDashoffset: 0 },
+      ], { duration: 420, delay: 280, easing: EASE, fill: 'both' });
+      const btn = el.querySelector('.card-go');
+      btn.animate([
+        { backgroundColor: '#ececef', color: '#1c1c1e' },
+        { backgroundColor: '#2f6bed', color: '#ffffff' },
+      ], { duration: 720, delay: 360, easing: EASE, fill: 'both' });
+    };
+
+    const actions = { notice: actNotice, market: actMarket, deal: actDeal };
+
+    const amountFor = (el) => {
+      const top = el.getBoundingClientRect().top;
+      const view = window.innerHeight;
+      const start = view * 0.98;
+      const end = view * 0.46;
+      return Math.min(1, Math.max(0, (start - top) / (start - end)));
+    };
+
+    const watch = () => {
+      demos.forEach((el) => {
+        if (seen.has(el)) return;
+        if (el.dataset.demo === 'deal' && !el.classList.contains('is-live')) el.classList.add('is-live');
+        const amount = amountFor(el);
+        paint(el, amount);
+        if (amount < 1) return;
+        seen.add(el);
+        paint(el, 1);
+        const run = actions[el.dataset.demo];
+        if (run) window.setTimeout(() => run(el), 180);
+      });
+    };
+
+    let frame = 0;
+    window.addEventListener('scroll', () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        watch();
+      });
+    }, { passive: true });
+    watch();
+  }
+
+  initTelLive();
+  document.addEventListener('astro:page-load', initTelLive);
+</script>

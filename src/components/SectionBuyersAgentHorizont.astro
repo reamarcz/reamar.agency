@@ -10,6 +10,8 @@ interface Props {
   mobileCards?: 'default' | 'editorial';
   /** Mobilní inventář. Na homepage žije samostatně v CoOdNasDostanete. */
   showPack?: boolean;
+  /** Jen hlava slovníku. Bez vodorovného pinu dlaždic a videa. */
+  plain?: boolean;
 }
 
 const {
@@ -19,6 +21,7 @@ const {
   episodeHref = 'https://youtu.be/FiwdICm-IrA',
   mobileCards = 'default',
   showPack = true,
+  plain = false,
 } = Astro.props;
 
 const [episodeKicker, episodeTitle] = episodeLabel.split(/\s·\s/);
@@ -93,7 +96,7 @@ const tiles: {
 ];
 ---
 
-<section id="koncept" class:list={['bah', mobileCards === 'editorial' && 'bah--editorial']} aria-labelledby="koncept-heading" data-bah data-nav-hide-zone>
+<section id="koncept" class:list={['bah', mobileCards === 'editorial' && 'bah--editorial']} aria-labelledby="koncept-heading" data-bah data-bah-plain={plain ? '' : undefined} data-nav-hide-zone>
   <div class="bah__track" data-bah-track>
     <div class="bah__sticky" data-bah-sticky>
       <header class="bah__head" data-bah-head data-sm-rise>
@@ -1301,6 +1304,9 @@ const tiles: {
     line-height: 1;
   }
   .bah__yt-short { display: none; }
+  @media (max-width: 1023px) {
+    .bah__cap { display: none; }
+  }
   @keyframes bah-yt-pulse {
     0%, 18%, 100% { transform: scale(1); }
     28% { transform: scale(1.48); }
@@ -1817,7 +1823,7 @@ const tiles: {
 
     const tick = () => {
       raf = 0;
-      if (!mq.matches) {
+      if (!mq.matches || sec.hasAttribute('data-bah-plain')) {
         reset();
         return;
       }

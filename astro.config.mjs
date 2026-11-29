@@ -7,6 +7,8 @@ const SITEMAP_EXCLUDE = [
   /\/portal-demo(\/|$)/,
   /\/partneri(\/|$)/,
   /\/homepage-v2(\/|$)/,
+  /\/homepage-v3(\/|$)/,
+  /\/homepage-v4(\/|$)/,
   /\/404\/?$/,
 ];
 
@@ -30,6 +32,7 @@ export default defineConfig({
     '/klientsky-portal-2': '/klientsky-portal',
     '/home-layout': '/',
     '/homepage-v2': '/',
+    '/homepage-v3': '/',
     '/agentura-pro-kupujici': '/',
     '/agentura-pro-kupujici-onepager': '/',
     '/sluzby': '/konzultace',
