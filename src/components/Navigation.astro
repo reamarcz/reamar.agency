@@ -7,9 +7,9 @@ const defaultNavLinks: NavLink[] = [
   { href: '/o-nas', label: 'O nás' },
 ];
 
-const { currentPath = '/' } = Astro.props;
+const { currentPath = '/', asHome = false } = Astro.props;
 const path = currentPath.replace(/\/$/, '') || '/';
-const homeLike = path === '/';
+const homeLike = path === '/' || asHome;
 const cinematicNav = path === '/bydleni' || path === '/investice';
 const fullbleedNav = homeLike || cinematicNav || path === '/o-nas';
 const portalNav = path === '/klientsky-portal';
@@ -44,6 +44,7 @@ const isCurrent = (href: string) => {
   data-nav-overlay={overlayNav ? '' : undefined}
   data-nav-fullbleed={fullbleedNav ? '' : undefined}
   data-nav-autohide={autohideNav ? '' : undefined}
+  data-nav-as-home={asHome ? '' : undefined}
 >
   <div class="nav-bar-inner mx-auto flex h-[80px] w-full max-w-[1440px] items-center justify-between px-5 md:h-[108px] md:px-10 xl:px-14">
     <div class="flex min-w-0 items-center gap-5 md:gap-8">
@@ -503,9 +504,12 @@ const isCurrent = (href: string) => {
       if (e.target.closest('[data-nav-home-kontakt]')) {
         e.preventDefault();
         closeDrawer();
-        var onHome = location.pathname === '/' || location.pathname === '';
+        var onHome = location.pathname === '/' || location.pathname === '' || !!document.querySelector('[data-nav-as-home]');
         if (onHome && scrollHomeKontakt(true)) {
-          if (location.hash !== '#kontakt') history.replaceState(null, '', '/#kontakt');
+          if (location.hash !== '#kontakt') {
+            var base = location.pathname === '/' ? '/' : location.pathname;
+            history.replaceState(null, '', base + '#kontakt');
+          }
         } else {
           location.assign('/#kontakt');
         }
@@ -541,7 +545,8 @@ const isCurrent = (href: string) => {
     }
     function dockFullbleed(header, mobile) {
       var navPath = (header.getAttribute('data-path') || '').replace(/\/$/, '') || '/';
-      if (!mobile || !header.hasAttribute('data-nav-fullbleed') || navPath !== '/' || document.documentElement.classList.contains('intro-on')) {
+      var asHome = header.hasAttribute('data-nav-as-home');
+      if (!mobile || !header.hasAttribute('data-nav-fullbleed') || (navPath !== '/' && !asHome) || document.documentElement.classList.contains('intro-on')) {
         header.style.top = '';
         header.removeAttribute('data-nav-dock');
         return;
@@ -589,7 +594,7 @@ const isCurrent = (href: string) => {
       var h = header.offsetHeight;
       var pin = document.querySelector('.hero-cover-pin');
       var pinBottom = pin ? pin.getBoundingClientRect().bottom : 0;
-      var start = pinBottom > 0 ? pinBottom - 1 : h;
+      var start = pinBottom > h ? pinBottom - 1 : h;
       var covering = false;
       for (var i = 0; i < zones.length; i++) {
         var r = zones[i].getBoundingClientRect();
@@ -635,9 +640,6 @@ const isCurrent = (href: string) => {
         if (fullbleed) {
           var visual = fullbleedVisual(header);
           if (visual) {
-    document.addEventListener('astro:page-load', function () {
-      if (location.hash === '#kontakt') scrollHomeKontakt(false);
-    });
             var bottom = visual.getBoundingClientRect().bottom;
             var solid = header.hasAttribute('data-nav-solid');
             if (!solid && bottom <= 84) setNavSolid(true);
@@ -647,6 +649,7 @@ const isCurrent = (href: string) => {
           }
           dockFullbleed(header, mobile);
           autohide(header, y);
+          if (header.hasAttribute('data-nav-hidden')) setNavSolid(false);
         } else if (overlay) {
           var banner = document.querySelector('[data-agent-banner], [data-pz-hero], [data-onas-hero]');
           if (banner) {
@@ -665,6 +668,9 @@ const isCurrent = (href: string) => {
       window.addEventListener('hero-intro-done', compactOnScroll, { once: true });
     }
     initNavCompact();
+    document.addEventListener('astro:page-load', function () {
+      if (location.hash === '#kontakt') scrollHomeKontakt(false);
+    });
     document.addEventListener('astro:page-load', initNavCompact);
   })();
 </script>
