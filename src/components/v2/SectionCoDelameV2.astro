@@ -2,7 +2,7 @@
 ---
 
 <section class="cd" aria-label="Co děláme" data-cd-live>
-  <div class="cd-grid" data-sm-stagger>
+  <div class="cd-grid">
     <article class="cd-wide">
       <img
         src="/images/agency/vyjednavani-honza-2.webp"
@@ -30,9 +30,9 @@
   </div>
 
   <div class="cd-pre">
-    <p class="cd-eye" data-sm-rise>Předprodeje</p>
-    <h2 data-sm-rise style="--sm-d: 70ms">Dostaneme vás<br />k&nbsp;<span>předprodejům</span><br />jako první</h2>
-    <p class="cd-lead" data-sm-rise style="--sm-d: 140ms">Díky našim kontaktům víme o&nbsp;projektech dřív, než jdou do prodeje. Řešíme tak nabídky, ke kterým se kupující sám nedostane.</p>
+    <p class="cd-eye">Předprodeje</p>
+    <h2 data-sm-rise>Dostaneme vás<br />k&nbsp;<span>předprodejům</span><br />jako první</h2>
+    <p class="cd-lead">Díky našim kontaktům víme o&nbsp;projektech dřív, než jdou do prodeje. Řešíme tak nabídky, ke kterým se kupující sám nedostane.</p>
     <div class="cd-note" data-cd-note>
       <span class="cd-r" aria-hidden="true">R</span>
       <div class="cd-note-copy">
@@ -186,15 +186,6 @@
     transform: translateY(1px);
   }
 
-  /* Fotka v široké kartě se po nájezdu jemně usadí. */
-  :global(html.has-sm) .cd-wide img {
-    transform: scale(1.06);
-    transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  :global(html.has-sm) .cd-grid.is-in .cd-wide img {
-    transform: none;
-  }
-
   /* Notifikace přijede jako banner na telefonu: shora, z rozostření, krátce se pod ní ukáže stín. */
   .cd-note::after {
     content: '';
@@ -267,7 +258,7 @@
     if (!root || root.dataset.cdReady) return;
     root.dataset.cdReady = '1';
 
-    // Karty a text řídí ScrollMotion (data-sm-stagger, data-sm-rise). Tady je jen notifikace.
+    // Nadpis řídí ScrollMotion (data-sm-rise). Tady je jen notifikace.
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const note = root.querySelector('[data-cd-note]');
     if (!note) return;

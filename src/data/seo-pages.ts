@@ -18,9 +18,9 @@ export const seoPages = {
       'Nákupní agentura REAMAR zastupuje kupující novostaveb v Praze a okolí. Sledujeme trh, vybíráme vhodné byty a s developery jednáme ve vašem zájmu.',
     canonical: '/',
     image: OG.uvod,
-    ogTitle: 'Agentura pro kupující novostaveb',
+    ogTitle: 'Agentura pro kupující',
     ogDescription:
-      'Zastupujeme kupující na developerském trhu. Sledujeme trh, vybíráme vhodné byty a s developery jednáme ve vašem zájmu.',
+      'Přístup k neveřejným předprodejům, lepší podmínky u developerů a výběr bytů napříč celým trhem novostaveb.',
     ogImageAlt: 'REAMAR Agency — Agentura pro kupující, náhled pro sdílení',
   },
   bydleni: {

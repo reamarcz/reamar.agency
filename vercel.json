@@ -34,30 +34,6 @@
       "source": "/pozemekhusinec/(.*)",
       "destination": "https://www.reamar.cz/pozemekhusinec",
       "permanent": true
-    },
-    {
-      "source": "/spoluprace-klienti",
-      "has": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*(Googlebot|Google-InspectionTool|GoogleOther|Google-Extended|Storebot-Google|AdsBot-Google|Mediapartners-Google|APIs-Google|FeedFetcher-Google|bingbot|BingPreview|msnbot|adidxbot|SeznamBot|DuckDuckBot|YandexBot|Baiduspider|Slurp|Applebot|PetalBot|Qwantify|ia_archiver|archive\\.org_bot|GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-User|Claude-SearchBot|Claude-Web|anthropic-ai|PerplexityBot|Perplexity-User|CCBot|Bytespider|Amazonbot|meta-externalagent|meta-externalfetcher|FacebookBot|cohere-ai|cohere-training-data-crawler|MistralAI-User|DuckAssistBot|YouBot|Diffbot|ImagesiftBot|Timpibot|omgili|AI2Bot|PanguBot|AhrefsBot|SemrushBot|MJ12bot|DotBot|DataForSeoBot).*"
-        }
-      ],
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/spoluprace-klienti/(.*)",
-      "has": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*(Googlebot|Google-InspectionTool|GoogleOther|Google-Extended|Storebot-Google|AdsBot-Google|Mediapartners-Google|APIs-Google|FeedFetcher-Google|bingbot|BingPreview|msnbot|adidxbot|SeznamBot|DuckDuckBot|YandexBot|Baiduspider|Slurp|Applebot|PetalBot|Qwantify|ia_archiver|archive\\.org_bot|GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-User|Claude-SearchBot|Claude-Web|anthropic-ai|PerplexityBot|Perplexity-User|CCBot|Bytespider|Amazonbot|meta-externalagent|meta-externalfetcher|FacebookBot|cohere-ai|cohere-training-data-crawler|MistralAI-User|DuckAssistBot|YouBot|Diffbot|ImagesiftBot|Timpibot|omgili|AI2Bot|PanguBot|AhrefsBot|SemrushBot|MJ12bot|DotBot|DataForSeoBot).*"
-        }
-      ],
-      "destination": "/",
-      "permanent": false
     }
   ],
   "headers": [
@@ -67,40 +43,6 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex"
-        }
-      ]
-    },
-    {
-      "source": "/spoluprace-klienti",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "private, no-store"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin"
-        }
-      ]
-    },
-    {
-      "source": "/spoluprace-klienti/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "private, no-store"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin"
         }
       ]
     }

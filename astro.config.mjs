@@ -7,7 +7,6 @@ const SITEMAP_EXCLUDE = [
   /\/portal-demo(\/|$)/,
   /\/partneri(\/|$)/,
   /\/prezentace-klienti(\/|$)/,
-  /\/spoluprace-klienti(\/|$)/,
   /\/homepage-v2(\/|$)/,
   /\/homepage-v3(\/|$)/,
   /\/homepage-v4(\/|$)/,
