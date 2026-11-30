@@ -1330,6 +1330,22 @@ const [noteLabel, notePlaceholder] = noteCopy[initialPreset as keyof typeof note
     outline: 2px solid #000;
     outline-offset: -2px;
   }
+  /* Na telefonu se čtyři volby nevejdou vedle sebe, skládají se do mřížky 2 × 2. */
+  @media (max-width: 899px) {
+    .kb--lines.kb--soft .kb__seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .kb--lines.kb--soft .kb__opt {
+      height: 44px;
+    }
+    .kb--lines.kb--soft .kb__opt + .kb__opt:nth-child(odd) {
+      border-left: 0;
+    }
+    .kb--lines.kb--soft .kb__opt + .kb__opt:nth-child(n + 3) {
+      border-top: 1px solid #d2d2d7;
+    }
+  }
   .kb--lines.kb--soft .kb__r2,
   .kb--lines.kb--soft .kb__form > .kb__r2 {
     gap: 8px;

@@ -2,7 +2,7 @@
 ---
 
 <section class="cd" aria-label="Co děláme" data-cd-live>
-  <div class="cd-grid" data-cd-cards>
+  <div class="cd-grid" data-sm-stagger>
     <article class="cd-wide">
       <img
         src="/images/agency/vyjednavani-honza-2.webp"
@@ -30,9 +30,9 @@
   </div>
 
   <div class="cd-pre">
-    <p class="cd-eye">Předprodeje</p>
-    <h2>Dostaneme vás<br />k&nbsp;<span>předprodejům</span><br />jako první</h2>
-    <p class="cd-lead">Díky našim kontaktům víme o&nbsp;projektech dřív, než jdou do prodeje. Řešíme tak nabídky, ke kterým se kupující sám nedostane.</p>
+    <p class="cd-eye" data-sm-rise>Předprodeje</p>
+    <h2 data-sm-rise style="--sm-d: 70ms">Dostaneme vás<br />k&nbsp;<span>předprodejům</span><br />jako první</h2>
+    <p class="cd-lead" data-sm-rise style="--sm-d: 140ms">Díky našim kontaktům víme o&nbsp;projektech dřív, než jdou do prodeje. Řešíme tak nabídky, ke kterým se kupující sám nedostane.</p>
     <div class="cd-note" data-cd-note>
       <span class="cd-r" aria-hidden="true">R</span>
       <div class="cd-note-copy">
@@ -133,6 +133,7 @@
     color: rgba(0, 0, 0, 0.55);
   }
   .cd-note {
+    position: relative;
     display: flex;
     gap: 12px;
     align-items: center;
@@ -185,42 +186,53 @@
     transform: translateY(1px);
   }
 
-  .cd.is-motion .cd-wide,
-  .cd.is-motion .cd-sm,
-  .cd.is-motion .cd-note {
-    opacity: 0;
+  /* Fotka v široké kartě se po nájezdu jemně usadí. */
+  :global(html.has-sm) .cd-wide img {
+    transform: scale(1.06);
+    transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .cd.is-motion .cd-wide,
-  .cd.is-motion .cd-sm {
-    transform: translateY(14px);
-  }
-  .cd.is-motion .cd-note {
-    transform: translateY(-18px) scale(0.96);
-    transform-origin: 50% 0;
-  }
-  .cd.is-motion.is-cards .cd-wide,
-  .cd.is-motion.is-cards .cd-sm {
-    animation: cd-card-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  .cd.is-motion.is-cards .cd-sm:nth-child(2) { animation-delay: 0.08s; }
-  .cd.is-motion.is-cards .cd-sm:nth-child(3) { animation-delay: 0.16s; }
-  .cd.is-motion .cd-note.is-in {
-    animation: cd-note-in 0.72s cubic-bezier(0.16, 1.2, 0.3, 1) forwards;
-  }
-  .cd.is-motion .cd-note.is-in .cd-r {
-    animation: cd-r-pop 0.55s ease 0.48s;
-  }
-  .cd.is-motion .cd-note.is-in .cd-now {
-    animation: cd-now 2.2s ease-in-out 0.7s infinite;
+  :global(html.has-sm) .cd-grid.is-in .cd-wide img {
+    transform: none;
   }
 
-  @keyframes cd-card-in {
-    to { opacity: 1; transform: none; }
+  /* Notifikace přijede jako banner na telefonu: shora, z rozostření, krátce se pod ní ukáže stín. */
+  .cd-note::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.24);
+    opacity: 0;
+    pointer-events: none;
   }
+  .cd.is-motion .cd-note {
+    opacity: 0;
+    transform: translate3d(0, -28px, 0) scale(0.92);
+    transform-origin: 50% 0;
+    filter: blur(6px);
+  }
+  .cd.is-motion .cd-note.is-in {
+    animation: cd-note-in 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .cd.is-motion .cd-note.is-in::after {
+    animation: cd-note-shadow 1.8s ease forwards;
+  }
+  .cd.is-motion .cd-note.is-in .cd-r {
+    animation: cd-r-pop 0.55s ease 0.55s;
+  }
+  .cd.is-motion .cd-note.is-in .cd-now {
+    animation: cd-now 2.2s ease-in-out 0.9s infinite;
+  }
+
   @keyframes cd-note-in {
-    0% { opacity: 0; transform: translateY(-18px) scale(0.96); }
-    62% { opacity: 1; transform: translateY(3px) scale(1.015); }
-    100% { opacity: 1; transform: none; }
+    0% { opacity: 0; transform: translate3d(0, -28px, 0) scale(0.92); filter: blur(6px); }
+    55% { opacity: 1; transform: translate3d(0, 3px, 0) scale(1.012); filter: blur(0); }
+    100% { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes cd-note-shadow {
+    0% { opacity: 0; }
+    35% { opacity: 1; }
+    100% { opacity: 0; }
   }
   @keyframes cd-r-pop {
     0% { transform: scale(1); }
@@ -233,14 +245,13 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .cd.is-motion .cd-wide,
-    .cd.is-motion .cd-sm,
     .cd.is-motion .cd-note,
     .cd.is-motion .cd-note.is-in,
     .cd.is-motion .cd-note.is-in .cd-r,
     .cd.is-motion .cd-note.is-in .cd-now {
       opacity: 1;
       transform: none;
+      filter: none;
       animation: none;
     }
   }
@@ -256,30 +267,26 @@
     if (!root || root.dataset.cdReady) return;
     root.dataset.cdReady = '1';
 
+    // Karty a text řídí ScrollMotion (data-sm-stagger, data-sm-rise). Tady je jen notifikace.
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const cards = root.querySelector('[data-cd-cards]');
     const note = root.querySelector('[data-cd-note]');
+    if (!note) return;
     if (reduced) {
-      root.classList.add('is-cards');
-      note?.classList.add('is-in');
+      note.classList.add('is-in');
       return;
     }
 
     root.classList.add('is-motion');
-    const watch = (el, onIn, threshold) => {
-      if (!el) return;
-      const io = new IntersectionObserver(
-        (entries) => {
-          if (!entries.some((entry) => entry.isIntersecting)) return;
-          onIn();
-          io.disconnect();
-        },
-        { threshold }
-      );
-      io.observe(el);
-    };
-    watch(cards, () => root.classList.add('is-cards'), 0.35);
-    watch(note, () => note.classList.add('is-in'), 0.7);
+    // Notifikace přijde, až je celá v obraze a text nad ní dojel.
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        io.disconnect();
+        window.setTimeout(() => note.classList.add('is-in'), 280);
+      },
+      { threshold: 0.9 }
+    );
+    io.observe(note);
   }
 
   initCdLive();

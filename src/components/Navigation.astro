@@ -535,6 +535,14 @@ const isCurrent = (href: string) => {
 
     var compactOnScroll = null;
     var compactOnResize = null;
+    var compactFrame = 0;
+    var mqMobile = window.matchMedia('(max-width: 1023px)');
+    var mqAutohide = window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
+    // Zápis jen při změně: stejná hodnota při každém scrollu zbytečně přepočítává styly
+    // a následné čtení rozměrů pak vynutí layout.
+    function setAttr(el, name, value) {
+      if (el.getAttribute(name) !== value) el.setAttribute(name, value);
+    }
     function fullbleedVisual(header) {
       var selectors = ['.hero-strip-mobile-visual', '.hero-mobile-visual', '[data-hero-alt]', '.hero-strip-film', '[data-onas-hero]'];
       for (var i = 0; i < selectors.length; i++) {
@@ -547,33 +555,33 @@ const isCurrent = (href: string) => {
       var navPath = (header.getAttribute('data-path') || '').replace(/\/$/, '') || '/';
       var asHome = header.hasAttribute('data-nav-as-home');
       if (!mobile || !header.hasAttribute('data-nav-fullbleed') || (navPath !== '/' && !asHome) || document.documentElement.classList.contains('intro-on')) {
-        header.style.top = '';
+        if (header.style.top) header.style.top = '';
         header.removeAttribute('data-nav-dock');
         return;
       }
       if (header.style.top !== '0px') header.style.top = '0px';
-      header.setAttribute('data-nav-dock', 'top');
+      setAttr(header, 'data-nav-dock', 'top');
     }
     function setNavCompact(on) {
       var header = document.querySelector('[data-nav]');
       var live = document.querySelector('[data-nav-live]');
       var title = document.querySelector('[data-nav-title]');
       if (!header) return;
-      if (on) header.setAttribute('data-nav-compact', '');
+      if (on) setAttr(header, 'data-nav-compact', '');
       else header.removeAttribute('data-nav-compact');
-      if (live) live.setAttribute('aria-hidden', on ? 'true' : 'false');
-      if (title) title.setAttribute('aria-hidden', on ? 'false' : 'true');
+      if (live) setAttr(live, 'aria-hidden', on ? 'true' : 'false');
+      if (title) setAttr(title, 'aria-hidden', on ? 'false' : 'true');
     }
     function setNavSolid(on) {
       var header = document.querySelector('[data-nav]');
       if (!header) return;
-      if (on) header.setAttribute('data-nav-solid', '');
+      if (on) setAttr(header, 'data-nav-solid', '');
       else header.removeAttribute('data-nav-solid');
     }
     function setNavFollow(header, offset) {
       if (offset === null) {
         header.removeAttribute('data-nav-follow');
-        header.style.transform = '';
+        if (header.style.transform) header.style.transform = '';
         return;
       }
       header.setAttribute('data-nav-follow', '');
@@ -584,7 +592,7 @@ const isCurrent = (href: string) => {
       var zones = document.querySelectorAll('[data-nav-hide-zone]');
       var drawer = document.querySelector('[data-menu-drawer]');
       var active = zones.length
-        && window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)').matches
+        && mqAutohide.matches
         && !(drawer && drawer.hasAttribute('data-open'));
       if (!active) {
         setNavFollow(header, null);
@@ -604,14 +612,19 @@ const isCurrent = (href: string) => {
         }
       }
       setNavFollow(header, null);
-      if (covering) header.setAttribute('data-nav-hidden', '');
+      if (covering) setAttr(header, 'data-nav-hidden', '');
       else header.removeAttribute('data-nav-hidden');
     }
+    function onNavScroll() {
+      if (compactFrame || !compactOnScroll) return;
+      compactFrame = requestAnimationFrame(function () {
+        compactFrame = 0;
+        if (compactOnScroll) compactOnScroll();
+      });
+    }
     function initNavCompact() {
-      if (compactOnScroll) {
-        window.removeEventListener('scroll', compactOnScroll);
-        compactOnScroll = null;
-      }
+      window.removeEventListener('scroll', onNavScroll);
+      compactOnScroll = null;
       if (compactOnResize) {
         window.removeEventListener('resize', compactOnResize);
         compactOnResize = null;
@@ -627,7 +640,7 @@ const isCurrent = (href: string) => {
         var y = window.scrollY;
         var overlay = header.hasAttribute('data-nav-overlay');
         var fullbleed = header.hasAttribute('data-nav-fullbleed');
-        var mobile = window.matchMedia('(max-width: 1023px)').matches;
+        var mobile = mqMobile.matches;
 
         if (overlay || !aside) {
           setNavCompact(false);
@@ -663,7 +676,7 @@ const isCurrent = (href: string) => {
       };
       compactOnResize = compactOnScroll;
       compactOnScroll();
-      window.addEventListener('scroll', compactOnScroll, { passive: true });
+      window.addEventListener('scroll', onNavScroll, { passive: true });
       window.addEventListener('resize', compactOnResize);
       window.addEventListener('hero-intro-done', compactOnScroll, { once: true });
     }

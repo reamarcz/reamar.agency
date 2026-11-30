@@ -1,0 +1,10 @@
+---
+interface Props {
+  /** Tmavší číslo na černém slidu (třída .d). */
+  dark?: boolean;
+}
+
+const { dark = false } = Astro.props;
+---
+
+<div class:list={['pg', dark && 'd']}></div>

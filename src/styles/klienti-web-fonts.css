@@ -1,0 +1,195 @@
+/* Vygenerováno skriptem scripts/klienti-web-fonts.mjs, ručně neupravovat.
+   Telefon: drobné písmo z klienti-deck.css dostane spodní hranici v px. */
+
+@media (max-width: 759px) {
+  .kdeck--web .k { font-size: max(3.1cqw, 15px); }
+  .kdeck--web .sub { font-size: max(3.7cqw, 16px); }
+  .kdeck--web .pg { font-size: max(2.2cqw, 13px); }
+  .kdeck--web .hero .k { font-size: max(3.2cqw, 15px); }
+  .kdeck--web .hero .sub { font-size: max(4cqw, 17px); }
+  .kdeck--web .prices .n small { font-size: max(3cqw, 14.5px); }
+  .kdeck--web .prices p { font-size: max(2.9cqw, 14.5px); }
+  .kdeck--web .t h4 { font-size: max(4cqw, 17px); }
+  .kdeck--web .t p { font-size: max(2.9cqw, 14.5px); }
+  .kdeck--web .t.big .tag { font-size: max(2.6cqw, 13.5px); }
+  .kdeck--web .t.big p { font-size: max(3.3cqw, 15.5px); }
+  .kdeck--web .pr .when { font-size: max(2.8cqw, 14px); }
+  .kdeck--web .pr h4 { font-size: max(4.2cqw, 17px); }
+  .kdeck--web .pr p { font-size: max(3cqw, 14.5px); }
+  .kdeck--web .pr .fee { font-size: max(3cqw, 14.5px); }
+  .kdeck--web .brk { font-size: max(2.8cqw, 14px); }
+  .kdeck--web .brk b { font-size: max(4.4cqw, 17.5px); }
+  .kdeck--web .pc .ln { font-size: max(2.9cqw, 14.5px); }
+  .kdeck--web .pc .pz small { font-size: max(3cqw, 14.5px); }
+  .kdeck--web .pc .pp { font-size: max(2.9cqw, 14.5px); }
+  .kdeck--web .f span { font-size: max(3cqw, 14.5px); }
+  .kdeck--web .f.no .dash { font-size: max(3.4cqw, 15.5px); }
+  .kdeck--web .fn { font-size: max(2.8cqw, 14px); }
+  .kdeck--web .k { font-size: max(2.7cqw, 14px); }
+  .kdeck--web .sub { font-size: max(3.3cqw, 15.5px); }
+  .kdeck--web .pg { font-size: max(2cqw, 12.5px); }
+  .kdeck--web .cover .tk { font-size: max(2.2cqw, 13px); }
+  .kdeck--web .cover .ts { font-size: max(3cqw, 14.5px); }
+  .kdeck--web .toc .n { font-size: max(2.8cqw, 14px); }
+  .kdeck--web .toc .t1 small { font-size: max(2.8cqw, 14px); }
+  .kdeck--web .toc .p { font-size: max(2.6cqw, 13.5px); }
+  .kdeck--web .pt .tx .nn { font-size: max(2.4cqw, 13.5px); }
+  .kdeck--web .pt h4 { font-size: max(3.5cqw, 15.5px); }
+  .kdeck--web .pt p { font-size: max(2.7cqw, 14px); }
+  .kdeck--web .pc .nm { font-size: max(4.4cqw, 17.5px); }
+  .kdeck--web .pc .ln { font-size: max(2.7cqw, 14px); }
+  .kdeck--web .pc .pp { font-size: max(2.6cqw, 13.5px); }
+  .kdeck--web .f span { font-size: max(2.8cqw, 14px); }
+  .kdeck--web .fn { font-size: max(2.5cqw, 13.5px); }
+  .kdeck--web .pcd .no { font-size: max(2.4cqw, 13.5px); }
+  .kdeck--web .pcd .ln { font-size: max(2.6cqw, 13.5px); }
+  .kdeck--web .pv .n small { font-size: max(2.6cqw, 13.5px); }
+  .kdeck--web .pv p { font-size: max(2.4cqw, 13.5px); }
+  .kdeck--web .badge2 { font-size: max(2.1cqw, 12.5px); }
+  .kdeck--web .pct b { font-size: max(3.1cqw, 15px); }
+  .kdeck--web .pct span { font-size: max(2cqw, 12.5px); }
+  .kdeck--web .cmpS .f span { font-size: max(2.6cqw, 13.5px); }
+  .kdeck--web .pv .lb { font-size: max(2.2cqw, 13px); }
+  .kdeck--web .pill { font-size: max(2cqw, 12.5px); }
+  .kdeck--web .pcl { font-size: max(2.1cqw, 12.5px); }
+  .kdeck--web .nav span { font-size: max(2.3cqw, 13px); }
+  .kdeck--web .prices .n.sm { font-size: max(4.2cqw, 17px); }
+  .kdeck--web .msg .b { font-size: max(3cqw, 14.5px) !important; }
+  .kdeck--web .fq h4 { font-size: max(3cqw, 14.5px) !important; }
+  .kdeck--web .fq p { font-size: max(2.45cqw, 13.5px) !important; }
+  .kdeck--web .cmpC .k { font-size: max(2.3cqw, 13px); }
+  .kdeck--web .eb { font-size: max(1.9cqw, 12px); }
+  .kdeck--web .Ch .nm2 { font-size: max(3.6cqw, 16px); }
+  .kdeck--web .Cr .rl { font-size: max(2.3cqw, 13px); }
+  .kdeck--web .Cr .rl small { font-size: max(1.8cqw, 12px); }
+  .kdeck--web .Cr .val { font-size: max(2.9cqw, 14.5px); }
+  .kdeck--web .Cr .val small { font-size: max(1.8cqw, 12px); }
+  .kdeck--web .dsh { font-size: max(2.8cqw, 14px); }
+  .kdeck--web .Cr .val.sm2 { font-size: max(2.5cqw, 13.5px); }
+  .kdeck--web .cmpC .fn { font-size: max(2.1cqw, 12.5px); }
+  .kdeck--web .cv .eyb { font-size: max(2.3cqw, 13px); }
+  .kdeck--web .cvC .two .e { font-size: max(1.9cqw, 12px); }
+  .kdeck--web .cvC .two .n { font-size: max(4.4cqw, 17.5px); }
+  .kdeck--web .dataS .sub { font-size: max(3cqw, 14.5px); }
+  .kdeck--web .dg h4 { font-size: max(2.7cqw, 14px); }
+  .kdeck--web .dg p { font-size: max(2.3cqw, 13px); }
+  .kdeck--web .phw .cap { font-size: max(2.3cqw, 13px); }
+  .kdeck--web .phw .cap b { font-size: max(3.2cqw, 15px); }
+  .kdeck--web .hero .k { font-size: max(2.8cqw, 14px); }
+  .kdeck--web .hero .sub { font-size: max(3.5cqw, 15.5px); }
+  .kdeck--web .prices p { font-size: max(2.6cqw, 13.5px); }
+  .kdeck--web .t h4 { font-size: max(3.6cqw, 16px); }
+  .kdeck--web .t p { font-size: max(2.7cqw, 14px); }
+  .kdeck--web .t.big p { font-size: max(2.9cqw, 14.5px); }
+  .kdeck--web .t.big .tag { font-size: max(2.3cqw, 13px); }
+  .kdeck--web .pr h4 { font-size: max(3.7cqw, 16px); }
+  .kdeck--web .pr p { font-size: max(2.7cqw, 14px); }
+  .kdeck--web .pr .when { font-size: max(2.5cqw, 13.5px); }
+  .kdeck--web .pr .fee { font-size: max(2.7cqw, 14px); }
+  .kdeck--web .brk b { font-size: max(4cqw, 17px); }
+  .kdeck--web .brk span { font-size: max(2.5cqw, 13.5px); }
+  .kdeck--web .pnote { font-size: max(2.6cqw, 13.5px); }
+  .kdeck--web .cg .ch .who { font-size: max(2.6cqw, 13.5px); }
+  .kdeck--web .cg .ch .tg { font-size: max(2.2cqw, 13px); }
+  .kdeck--web .msg .b { font-size: max(2.7cqw, 14px); }
+  .kdeck--web .tt { font-size: max(1.9cqw, 12px); }
+  .kdeck--web .tx2 { font-size: max(2.3cqw, 13px); }
+  .kdeck--web .tx2 b { font-size: max(2.8cqw, 14px); }
+  .kdeck--web .tm { font-size: max(2cqw, 12.5px); }
+  .kdeck--web .perks span { font-size: max(2.4cqw, 13.5px); }
+  .kdeck--web .mav { font-size: max(2.8cqw, 14px); }
+  .kdeck--web .mfrom { font-size: max(2.6cqw, 13.5px); }
+  .kdeck--web .mfrom span { font-size: max(2.3cqw, 13px); }
+  .kdeck--web .mtime { font-size: max(2.3cqw, 13px); }
+  .kdeck--web .msub { font-size: max(3.6cqw, 16px); }
+  .kdeck--web .mtxt { font-size: max(2.7cqw, 14px); }
+  .kdeck--web .mproj .t2 { font-size: max(2.4cqw, 13.5px); }
+  .kdeck--web .mproj .t2 b { font-size: max(3.1cqw, 15px); }
+  .kdeck--web .lawf .l { font-size: max(1.9cqw, 12px); }
+  .kdeck--web .lawf .v { font-size: max(3.6cqw, 16px); }
+  .kdeck--web .lawf p { font-size: max(2.3cqw, 13px); }
+  .kdeck--web .law .badge { font-size: max(2.6cqw, 13.5px); }
+  .kdeck--web .fq h4 { font-size: max(3.5cqw, 15.5px); }
+  .kdeck--web .fq p { font-size: max(2.8cqw, 14px); }
+  .kdeck--web .faqlink { font-size: max(2.4cqw, 13.5px); }
+  .kdeck--web .contact .nm { font-size: max(4.6cqw, 18px); }
+  .kdeck--web .contact .rl { font-size: max(2.7cqw, 14px); }
+  .kdeck--web .contact .ln { font-size: max(2.9cqw, 14.5px); }
+  .kdeck--web .btn { font-size: max(3cqw, 14.5px); }
+  .kdeck--web .ylab { font-size: max(1.9cqw, 12px); }
+  .kdeck--web .who .b { font-size: max(2.1cqw, 12.5px); }
+  .kdeck--web .ph3 .n { font-size: max(1.8cqw, 12px); }
+  .kdeck--web .ph3 h4 { font-size: max(2.7cqw, 14px); }
+  .kdeck--web .ph3 p { font-size: max(2.1cqw, 12.5px); }
+  .kdeck--web .chip { font-size: max(1.9cqw, 12px); }
+  .kdeck--web .tlf .v { font-size: max(4.2cqw, 17px); }
+  .kdeck--web .tlf p { font-size: max(2.2cqw, 13px); }
+  .kdeck--web .uc .uh b { font-size: max(2.6cqw, 13.5px); }
+  .kdeck--web .uc .uh span { font-size: max(1.9cqw, 12px); }
+  .kdeck--web .ur { font-size: max(2.2cqw, 13px); }
+  .kdeck--web .ov .q { font-size: max(2.3cqw, 13px); }
+  .kdeck--web .ov .ck { font-size: max(2cqw, 12.5px); }
+  .kdeck--web .ov .bt { font-size: max(2.1cqw, 12.5px); }
+  .kdeck--web .open .ur .o { font-size: max(1.9cqw, 12px); }
+  .kdeck--web .open .badge3 { font-size: max(1.8cqw, 12px); }
+  .kdeck--web .uperks span { font-size: max(1.9cqw, 12px); }
+  .kdeck--web .ulab { font-size: max(1.9cqw, 12px); }
+  .kdeck--web .arrow { font-size: max(3cqw, 14.5px); }
+  .kdeck--web .tfoot { font-size: max(2.6cqw, 13.5px); }
+  .kdeck--web .ng h4 { font-size: max(3cqw, 14.5px); }
+  .kdeck--web .ng p { font-size: max(2.25cqw, 13px); }
+  .kdeck--web .ng .nex { font-size: max(2cqw, 12.5px); }
+  .kdeck--web .nfoot { font-size: max(2.6cqw, 13.5px); }
+  .kdeck--web .tc .u { font-size: max(2.4cqw, 13.5px); }
+  .kdeck--web .tc .hw { font-size: max(2.6cqw, 13.5px); }
+  .kdeck--web .tc .df { font-size: max(2.8cqw, 14px); }
+  .kdeck--web .tq { font-size: max(4.2cqw, 17px); }
+  .kdeck--web .cone { font-size: max(3.6cqw, 16px); }
+  .kdeck--web .dvp span { font-size: max(2.2cqw, 13px); }
+  .kdeck--web .dvq { font-size: max(3.2cqw, 15px); }
+  .kdeck--web .pl2 .hd b { font-size: max(2.8cqw, 14px); }
+  .kdeck--web .pl2 .hd span { font-size: max(2cqw, 12.5px); }
+  .kdeck--web .pli h4 { font-size: max(3cqw, 14.5px); }
+  .kdeck--web .pli p { font-size: max(2.2cqw, 13px); }
+  .kdeck--web .stt { font-size: max(2.1cqw, 12.5px); }
+  .kdeck--web .stt small { font-size: max(1.7cqw, 11.5px); }
+  .kdeck--web .plf { font-size: max(2.2cqw, 13px); }
+  .kdeck--web .csv>div { font-size: max(3.2cqw, 15px); }
+  .kdeck--web .csv span { font-size: max(1.8cqw, 12px); }
+  .kdeck--web .lp { font-size: max(2.5cqw, 13.5px); }
+  .kdeck--web .lc { font-size: max(4.4cqw, 17.5px); }
+  .kdeck--web .lu { font-size: max(2cqw, 12.5px); }
+  .kdeck--web .cl span { font-size: max(2.2cqw, 13px); }
+  .kdeck--web .cl b { font-size: max(3.6cqw, 16px); }
+  .kdeck--web .cl .pc { font-size: max(3cqw, 14.5px); }
+  .kdeck--web .sh .k { font-size: max(2.5cqw, 13.5px); }
+  .kdeck--web .sh .sub { font-size: max(3cqw, 14.5px); }
+  .kdeck--web .note { font-size: max(1.9cqw, 12px); }
+  .kdeck--web .lbl { font-size: max(1.9cqw, 12px); }
+  .kdeck--web .cov .eyb { font-size: max(2.2cqw, 13px); }
+  .kdeck--web .clock .d { font-size: max(2.6cqw, 13.5px); }
+  .kdeck--web .notif .ai { font-size: max(4cqw, 17px); }
+  .kdeck--web .notif .top { font-size: max(2.3cqw, 13px); }
+  .kdeck--web .notif .msg2 { font-size: max(2.5cqw, 13.5px); }
+  .kdeck--web .cen .hd b { font-size: max(2.8cqw, 14px); }
+  .kdeck--web .cen .hd span { font-size: max(2cqw, 12.5px); }
+  .kdeck--web .crow { font-size: max(2.4cqw, 13.5px); }
+  .kdeck--web .crow.th { font-size: max(1.8cqw, 12px); }
+  .kdeck--web .old { font-size: max(2.3cqw, 13px); }
+  .kdeck--web .new { font-size: max(3.6cqw, 16px); }
+  .kdeck--web .ann span { font-size: max(2.3cqw, 13px); }
+  .kdeck--web .save .l { font-size: max(2.6cqw, 13.5px); }
+  .kdeck--web .save .v small { font-size: max(3cqw, 14.5px); }
+  .kdeck--web .em .fr { font-size: max(2.2cqw, 13px); }
+  .kdeck--web .em .sj { font-size: max(3cqw, 14.5px); }
+  .kdeck--web .em p { font-size: max(2.5cqw, 13.5px); }
+  .kdeck--web .nt .ai { font-size: max(3.8cqw, 16.5px); }
+  .kdeck--web .nt .top { font-size: max(2.2cqw, 13px); }
+  .kdeck--web .nt .m { font-size: max(2.7cqw, 14px); }
+  .kdeck--web .nt .tags span { font-size: max(2cqw, 12.5px); }
+  .kdeck--web .tab { font-size: max(1.55cqw, 11.5px); }
+  .kdeck--web .br .url { font-size: max(1.9cqw, 12px); }
+  .kdeck--web .cnt { font-size: max(2.2cqw, 13px); }
+  .kdeck--web .pt2 h4 { font-size: max(3.6cqw, 16px); }
+  .kdeck--web .pt2 p { font-size: max(2.4cqw, 13.5px); }
+}

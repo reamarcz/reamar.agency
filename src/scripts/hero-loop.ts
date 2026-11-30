@@ -51,7 +51,12 @@ function reduceMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-function armVideo(video: HTMLVideoElement) {
+/** False when the element or an ancestor is display:none (e.g. the desktop twin on a phone). */
+function isRendered(el: Element): boolean {
+  return typeof el.checkVisibility === 'function' ? el.checkVisibility() : true;
+}
+
+function armVideo(video: HTMLVideoElement, preload: 'auto' | 'metadata' = 'auto') {
   video.muted = true;
   video.defaultMuted = true;
   video.volume = 0;
@@ -66,7 +71,7 @@ function armVideo(video: HTMLVideoElement) {
   if (src && video.getAttribute('src') !== src) video.setAttribute('src', src);
   const source = video.querySelector('source');
   if (src && source && source.getAttribute('src') !== src) source.setAttribute('src', src);
-  video.preload = 'auto';
+  video.preload = preload;
 }
 
 /**
@@ -355,7 +360,13 @@ export function bindHeroLoop(video: HTMLVideoElement, opts: HeroLoopOptions = {}
       entries.forEach((entry) => {
         const rect = host.getBoundingClientRect();
         // Zero-size during VT/layout settle is not proof the host left the viewport.
+        // A display:none host is, though — otherwise an HTML autoplay twin decodes forever.
         if (rect.width < 1 || rect.height < 1) {
+          if (!isRendered(host)) {
+            dbg('io:pause', { reason: 'not-rendered' });
+            setWantPlay(false);
+            return;
+          }
           dbg('io:skip-zero-size');
           return;
         }
@@ -378,7 +389,27 @@ export function bindHeroLoop(video: HTMLVideoElement, opts: HeroLoopOptions = {}
     { threshold: [0, 0.01, 0.1, 0.25, 0.5, 1] }
   );
 
-  armVideo(video);
+  // Full download only for a loop that starts now; the rest buffers one screen ahead.
+  const startsNow = eager && geometricallyVisible(host) && !reduceMotion();
+  armVideo(video, startsNow ? 'auto' : 'metadata');
+  const near = startsNow
+    ? null
+    : new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting) || !isRendered(host)) return;
+          video.preload = 'auto';
+          near?.disconnect();
+        },
+        { rootMargin: '100% 0px' }
+      );
+  near?.observe(host);
+  if (!isRendered(host)) {
+    try {
+      video.pause();
+    } catch {
+      /* ignore */
+    }
+  }
   video.setAttribute('data-loop-owned', '1');
   video.addEventListener('playing', onPlaying);
   video.addEventListener('pause', onPause);
@@ -419,6 +450,7 @@ export function bindHeroLoop(video: HTMLVideoElement, opts: HeroLoopOptions = {}
       wantPlay = false;
       userPaused = false;
       io.disconnect();
+      near?.disconnect();
       video.removeEventListener('playing', onPlaying);
       video.removeEventListener('pause', onPause);
       video.removeEventListener('canplay', onCanPlay);

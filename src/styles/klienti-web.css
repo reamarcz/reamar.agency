@@ -1,0 +1,35 @@
+/* Webová verze klientské prezentace /spoluprace-klienti.
+   Od 760 px vypadá stejně jako PDF (slidy 4:5 pod sebou).
+   Pod 760 px se slidy skládají do jednoho sloupce a výška se řídí obsahem.
+   Drobné písmo pro telefon je v klienti-web-fonts.css (generované). */
+
+.kdeck--web {
+  min-height: 100vh;
+  padding: 0;
+  gap: 6px;
+}
+
+.kdeck--web .s {
+  width: 100%;
+}
+
+@media (min-width: 760px) {
+  .kdeck--web {
+    padding: 40px 0;
+    gap: 32px;
+  }
+
+  .kdeck--web .s {
+    width: min(1080px, calc(100% - 64px));
+  }
+}
+
+/* ---------- Telefon ---------- */
+
+@media (max-width: 759px) {
+  .kdeck--web .s {
+    aspect-ratio: auto;
+    min-height: 0;
+    padding: 64px 0 72px;
+  }
+}

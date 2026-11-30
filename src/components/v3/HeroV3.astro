@@ -252,9 +252,33 @@
 <script>
   import { bindHeroLoop } from '../../scripts/hero-loop';
 
+  // Na homepage je HeroV3 vidět jen od 1024 px (.v3-desk). Pod tím hraje mobilní HeroStrip
+  // a tohle video by se bez zastavení dekódovalo na pozadí.
+  const desktop = window.matchMedia('(min-width: 1024px)');
+
+  function parkHiddenVideo(root) {
+    const video = root.querySelector('[data-v3-loop]');
+    if (!(video instanceof HTMLVideoElement)) return;
+    video.setAttribute('data-loop-owned', '');
+    video.removeAttribute('autoplay');
+    video.preload = 'none';
+    try { video.pause(); } catch (e) {}
+    if (root.hasAttribute('data-v3-waiting')) return;
+    root.setAttribute('data-v3-waiting', '');
+    desktop.addEventListener('change', function wake() {
+      if (!desktop.matches) return;
+      desktop.removeEventListener('change', wake);
+      initHeroV3();
+    });
+  }
+
   function initHeroV3() {
     const root = document.querySelector('[data-hero-v3]');
     if (!root || root.hasAttribute('data-v3-ready')) return;
+    if (!desktop.matches) {
+      parkHiddenVideo(root);
+      return;
+    }
     root.setAttribute('data-v3-ready', '');
 
     const video = root.querySelector('[data-v3-loop]');

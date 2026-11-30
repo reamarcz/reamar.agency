@@ -80,7 +80,7 @@ const { playLabel = 'Přehrát video', playHref } = Astro.props;
           <source src="/videos/agentprokupujici.mp4" type="video/mp4" />
         </video>
       </div>
-      <img class="hero-loop-still" src="/images/agency/hero-loop-open.jpg" alt="" width="2560" height="1440" />
+      <img class="hero-loop-still" src="/images/agency/hero-loop-open.jpg" alt="" width="2560" height="1440" loading="lazy" decoding="async" />
       <div class="hero-strip-rail">
         <button type="button" class="hero-story-card" data-strip-open>
           <span class="hero-story-yt" aria-hidden="true">
@@ -614,7 +614,8 @@ html.intro-on.intro-film .intro-film-b .intro-film-w{animation:intro-film-b 7s c
       if (!parts.feature) return;
       syncPanelShape(parts.panel);
       applyFeatureSource(parts.feature);
-      parts.feature.preload = 'auto';
+      // Jen metadata: celý díl má 13,5 MB a stahuje se až po otevření modálu.
+      parts.feature.preload = 'metadata';
     }
 
     function openModal() {
@@ -623,6 +624,7 @@ html.intro-on.intro-film .intro-film-b .intro-film-w{animation:intro-film-b 7s c
       pauseOwnedLoops(document);
       syncPanelShape(parts.panel);
       applyFeatureSource(parts.feature);
+      if (parts.feature) parts.feature.preload = 'auto';
       parts.modal.hidden = false;
       document.body.style.overflow = 'hidden';
       if (!parts.feature) return;

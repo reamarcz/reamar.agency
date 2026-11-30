@@ -211,10 +211,12 @@ const tiles: {
                   <div class="bah__note-box">
                     <img
                       class="bah__note-ava"
-                      src="/images/agency/profilovka_cista_svetle_seda_1080.jpg"
+                      src="/images/agency/profilovka-160.webp"
                       alt=""
                       width="32"
                       height="32"
+                      loading="lazy"
+                      decoding="async"
                     />
                     <div class="bah__note-copy">
                       <p class="bah__note-msg">{tile.note}</p>
@@ -241,7 +243,7 @@ const tiles: {
       </div>
 
       <div class="bah__video video-decorative-wrap" data-bah-video data-cover-managed role="button" tabindex="0" aria-label="Zobrazit video na celou obrazovku">
-        <img class="video-decorative-cover" src={posterSrc} alt="" />
+        <img class="video-decorative-cover" src={posterSrc} alt="" loading="lazy" decoding="async" />
         <video
           data-bah-media
           data-decorative-autoplay
@@ -252,7 +254,7 @@ const tiles: {
           loop
           playsinline
           webkit-playsinline="true"
-          preload="auto"
+          preload="metadata"
           disablepictureinpicture
           disableremoteplayback
           aria-hidden="true"
@@ -1732,7 +1734,8 @@ const tiles: {
     const near = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
+          // Na telefonu je video skryté (display: none), tam se nestahuje vůbec.
+          if (!entry.isIntersecting || media.checkVisibility?.() === false) return;
           const src = media.dataset.src;
           if (src && media.getAttribute('src') !== src) {
             media.setAttribute('src', src);
@@ -1830,12 +1833,16 @@ const tiles: {
       // Playback is owned by mediaLoop (geometry + IO) — scroll tick only drives layout.
     };
 
+    // Bez pinu (telefon) stačí reset jednou, ne při každém snímku scrollu.
+    let isReset = false;
     const tick = () => {
       raf = 0;
       if (!mq.matches || sec.hasAttribute('data-bah-plain')) {
-        reset();
+        if (!isReset) reset();
+        isReset = true;
         return;
       }
+      isReset = false;
       applyTrackHeight();
       target = -track.getBoundingClientRect().top / window.innerHeight;
       current += (target - current) * 0.16;
