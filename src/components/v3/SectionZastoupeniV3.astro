@@ -253,6 +253,12 @@
     .z3-end { font-size: 22px; }
     .z3-new { font-size: 28px; }
   }
+  @media (min-width: 1280px) {
+    .z3 {
+      padding-left: max(100px, calc((100% - 1440px) / 2));
+      padding-right: max(100px, calc((100% - 1440px) / 2));
+    }
+  }
   @media (max-width: 1100px) {
     .z3 { grid-template-columns: 1fr; padding: 64px 40px; }
     .z3-left { justify-self: start; width: auto; }

@@ -26,6 +26,8 @@ interface Props {
   hero?: boolean;
   /** Čistý formulář s linkami. Na úvodní stránce. */
   lines?: boolean;
+  /** Bílý sloupec se světlými poli. */
+  soft?: boolean;
 }
 
 const {
@@ -47,6 +49,7 @@ const {
   tone = 'light',
   hero = false,
   lines = false,
+  soft = false,
 } = Astro.props;
 const isDark = tone === 'dark';
 
@@ -71,7 +74,7 @@ const [noteLabel, notePlaceholder] = noteCopy[initialPreset as keyof typeof note
 ---
 
 <section
-  class:list={['kb', isDark ? 'kb--dark' : 'kb--light', hero && 'kb--hero', lines && 'kb--lines']}
+  class:list={['kb', isDark ? 'kb--dark' : 'kb--light', hero && 'kb--hero', (lines || soft) && 'kb--lines', soft && 'kb--soft']}
   id="poptavka"
   aria-labelledby="kbl-title"
   data-poptavka-paticka
@@ -128,11 +131,11 @@ const [noteLabel, notePlaceholder] = noteCopy[initialPreset as keyof typeof note
             <circle cx="12" cy="12" r="9"></circle>
             <path d="M12 7v5l3 2"></path>
           </svg>
-          Ozvu se do 24 hodin
+          {soft ? 'Kontakt' : 'Ozvu se do 24 hodin'}
         </span>
-        <h2 id="kbl-title" set:html={lines ? 'Dobrý nákup začíná<br />správným rozhovorem.' : 'Dobrý nákup začíná správným rozhovorem.'} />
+        <h2 id="kbl-title" set:html={(lines || soft) ? 'Dobrý nákup začíná<br />správným rozhovorem.' : 'Dobrý nákup začíná správným rozhovorem.'} />
         <p class="kb__lead">
-          {lines
+          {(lines || soft)
             ? 'Probereme vaše představy, podíváme se na možnosti na trhu a\u00a0představíme vám formy spolupráce.'
             : 'Probereme vaše představy, podíváme se na možnosti na trhu a představíme vám formy naší spolupráce.'}
         </p>
@@ -215,7 +218,7 @@ const [noteLabel, notePlaceholder] = noteCopy[initialPreset as keyof typeof note
             </svg>
           </button>
           <p class="kb__gdpr">
-            Odesláním souhlasíte se <a href="/ochrana-osobnich-udaju">{lines ? 'zpracováním údajů' : 'zpracováním osobních údajů'}</a>.
+            Odesláním souhlasíte se <a href="/ochrana-osobnich-udaju">{(lines || soft) ? 'zpracováním údajů' : 'zpracováním osobních údajů'}</a>.
           </p>
         </form>
 
@@ -1201,8 +1204,185 @@ const [noteLabel, notePlaceholder] = noteCopy[initialPreset as keyof typeof note
     text-transform: none;
   }
   .kb--lines .kb__ci small::after { content: '\00a0'; }
+  @media (max-width: 899px) {
+    .kb--lines .kb__clist {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .kb--lines .kb__ci {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      white-space: normal;
+    }
+    .kb--lines .kb__ci i { display: flex; }
+    .kb--lines .kb__ci span {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      white-space: normal;
+    }
+    .kb--lines .kb__ci small {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .kb--lines .kb__ci small::after { content: none; }
+  }
   @media (min-width: 1280px) {
     .kb--lines .kb__clist { flex-wrap: nowrap; }
+    .kb--lines {
+      background: #fff;
+      container-type: inline-size;
+    }
+    .kb--lines.kb:has(.kb__photo--video) .kbl {
+      width: 100%;
+      margin-inline: 0;
+      grid-template-columns: 1fr 1fr;
+      min-height: min(820px, 100vh);
+      align-items: stretch;
+    }
+    .kb--lines .kb__photo {
+      height: 100%;
+      min-height: 100%;
+    }
+    .kb--lines .kb__photo--video .kb__quote {
+      left: max(100px, calc((100cqi - 1440px) / 2));
+      right: auto;
+      width: min(34rem, calc(50cqi - max(100px, (100cqi - 1440px) / 2) - 48px));
+    }
+    .kb--lines .kbl__pn {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 48px max(100px, calc((100cqi - 1440px) / 2)) 48px 90px;
+    }
+    .kb--lines .kb__head,
+    .kb--lines .kb__formwrap,
+    .kb--lines .kbl__contacts {
+      width: min(580px, 100%);
+      max-width: 100%;
+    }
+    .kb--hero.kb--lines .kbl__pn {
+      padding: 36px 80px 32px;
+      justify-content: center;
+    }
+    .kb--hero.kb--lines .kb__head,
+    .kb--hero.kb--lines .kb__formwrap,
+    .kb--hero.kb--lines .kbl__contacts {
+      width: min(100%, 520px);
+      margin-inline: auto;
+    }
+  }
+  @media (min-width: 1280px) and (max-height: 860px) {
+    .kb--hero.kb--lines .kbl__pn { padding: 24px 80px 20px; }
+  }
+
+  .kb--lines.kb--soft .kb__head { margin-bottom: 16px; }
+  .kb--lines.kb--soft .kb__form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .kb--lines.kb--soft .kb__seg,
+  .kb--lines.kb--soft .kb__r2,
+  .kb--lines.kb--soft label.kb__f {
+    width: 100%;
+  }
+  .kb--lines.kb--soft .kb__seg {
+    gap: 0;
+    border: 1px solid #d2d2d7;
+    border-bottom: 1px solid #d2d2d7;
+  }
+  .kb--lines.kb--soft .kb__opt {
+    flex: 1 1 0;
+    height: 36px;
+    margin: 0;
+    padding: 0 8px;
+    justify-content: center;
+    background: #fff;
+    color: #86868b;
+    border: 0;
+    border-bottom: 0;
+    border-radius: 0;
+  }
+  .kb--lines.kb--soft .kb__opt + .kb__opt,
+  .kb--lines.kb--soft .kb__opt:nth-child(n + 3) {
+    border-left: 1px solid #d2d2d7;
+    border-top: 0;
+  }
+  .kb--lines.kb--soft .kb__opt svg { display: none; }
+  .kb--lines.kb--soft .kb__opt:hover {
+    color: #000;
+    background: #fff;
+  }
+  .kb--lines.kb--soft .kb__opt:has(input:checked),
+  .kb--lines.kb--soft .kb__opt:has(input:checked) svg {
+    background: #000;
+    color: #fff;
+    border-bottom-color: transparent;
+    box-shadow: none;
+    opacity: 1;
+  }
+  .kb--lines.kb--soft .kb__opt:has(input:focus-visible) {
+    outline: 2px solid #000;
+    outline-offset: -2px;
+  }
+  .kb--lines.kb--soft .kb__r2,
+  .kb--lines.kb--soft .kb__form > .kb__r2 {
+    gap: 8px;
+  }
+  .kb--lines.kb--soft label.kb__f {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 6px 12px 5px;
+    background: #f5f5f7;
+  }
+  .kb--lines.kb--soft label.kb__f > small {
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    color: #86868b;
+  }
+  .kb--lines.kb--soft label.kb__f input {
+    height: auto;
+    padding: 0 0 4px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    border-radius: 0;
+  }
+  .kb--lines.kb--soft label.kb__f input::placeholder {
+    color: #c4c4c8;
+  }
+  .kb--lines.kb--soft label.kb__f input:hover,
+  .kb--lines.kb--soft label.kb__f input:focus {
+    background: transparent;
+    border-bottom-color: transparent;
+  }
+  .kb--lines.kb--soft label.kb__f input:focus {
+    border-bottom-color: #000;
+  }
+  .kb--lines.kb--soft label.kb__f.is-err input {
+    background: transparent;
+    border-bottom-color: var(--err);
+  }
+  .kb--lines.kb--soft .kb__form > .kb__send {
+    width: 100%;
+    height: 50px;
+    justify-content: space-between;
+    margin-top: 4px;
+    padding: 0 16px !important;
+  }
+  .kb--lines.kb--soft .kb__form > .kb__gdpr {
+    margin: 0;
+  }
+  @media (min-width: 900px) {
+    .kb .kb__ci[data-track="whatsapp"] { display: none; }
   }
 </style>
 

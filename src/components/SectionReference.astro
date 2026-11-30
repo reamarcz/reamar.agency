@@ -36,7 +36,7 @@ const wideQuote = {
 ---
 
 <section id="pribehy-z-trhu" class="bg-[var(--color-muted)]" aria-labelledby="reference-heading" data-reference>
-  <div class="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-24 xl:px-14 xl:py-28">
+  <div class="ref-frame mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-24 xl:px-14 xl:py-28">
     <h2
       id="reference-heading"
       class="flex items-center gap-3 font-yellix text-[28px] font-medium leading-[1.12] tracking-[-0.02em] text-black md:gap-3.5 md:text-[36px] xl:text-[40px]"
@@ -175,6 +175,13 @@ const wideQuote = {
 </section>
 
 <style>
+  @media (min-width: 1280px) {
+    .ref-frame {
+      max-width: none;
+      padding-left: max(100px, calc((100% - 1440px) / 2));
+      padding-right: max(100px, calc((100% - 1440px) / 2));
+    }
+  }
   .ref-grid {
     display: grid;
     gap: 1.25rem;

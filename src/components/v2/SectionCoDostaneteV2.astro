@@ -13,7 +13,7 @@ const steps = [
   <p class="acc-eye">Co dostanete</p>
   <h2 id="acc-heading">Přístup k&nbsp;našim<br />datům, kontaktům<br />a&nbsp;zkušenostem</h2>
   <div class="acc-grid">
-    <article class="acc-wide">
+    <article class="acc-wide" data-sm-rise>
       <div>
         <p class="acc-soft">Software</p>
         <h3>Klientský portál</h3>
@@ -51,7 +51,13 @@ const steps = [
     </article>
   </div>
   <button type="button" class="acc-how" data-acc-how>
-    <span>Jak to funguje</span>
+    <span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5.5M12 7.6v.1" />
+      </svg>
+      Jak to funguje
+    </span>
   </button>
 </section>
 
@@ -176,7 +182,15 @@ const steps = [
     cursor: pointer;
   }
   .acc-how span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     border-bottom: 1px solid rgba(0, 0, 0, 0.85);
+  }
+  .acc-how svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
   }
   .acc-how:hover { opacity: 0.7; }
   .acc-ov {
@@ -184,7 +198,7 @@ const steps = [
     inset: 0;
     z-index: 120;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
     padding: 16px;
     background: rgba(0, 0, 0, 0.72);

@@ -192,6 +192,18 @@
     .role3-line { font-size: 28px; }
     .role3-lead { font-size: 15px; }
   }
+  @media (min-width: 1280px) {
+    .role3 { container-type: inline-size; }
+    .role3-photo figcaption {
+      right: 48px;
+      left: max(100px, calc((100cqi - 1440px) / 2));
+      width: min(34rem, calc(50cqi - max(100px, (100cqi - 1440px) / 2) - 48px));
+    }
+    .role3-body {
+      padding: 64px max(100px, calc((100cqi - 1440px) / 2)) 64px 90px;
+    }
+    .role3-copy { width: min(520px, 100%); }
+  }
 </style>
 
 <script>

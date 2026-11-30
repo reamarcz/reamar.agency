@@ -163,7 +163,7 @@ const reportPdf = '/docs/ukazka-reportu-zlevnene-projekty.pdf';
     <p class="cz-kicker">Exkluzivně</p>
     <h2>Náš software a&nbsp;data<br /> vám dáváme k&nbsp;dispozici</h2>
     <p class="cz-m-lead">Díky vlastním technologiím máme neustálý přehled o&nbsp;trhu. Stejné informace zpřístupňujeme i vám.</p>
-    <div class="cz-m-stage">
+    <div class="cz-m-stage" data-sm-rise>
       <img
         class="cz-m-lap"
         src={laptopSrc}
@@ -177,21 +177,21 @@ const reportPdf = '/docs/ukazka-reportu-zlevnene-projekty.pdf';
     <p class="cz-m-sub">Co v portálu najdete</p>
     <div class="cz-rows">
       <div class="cz-row">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" /><path d="M10 20.5h4" /></svg>
+        <svg class="cz-ico cz-ico--bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" /><path d="M10 20.5h4" /></svg>
         <div>
           <b>Zlevněné projekty</b>
           <span>upozornění v&nbsp;reálném čase</span>
         </div>
       </div>
       <div class="cz-row">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l5 5" /></svg>
+        <svg class="cz-ico cz-ico--look" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l5 5" /></svg>
         <div>
           <b>Porovnání ceny s&nbsp;trhem</b>
           <span>u&nbsp;každého bytu a&nbsp;projektu</span>
         </div>
       </div>
       <div class="cz-row">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 19h16M7 19V11M12 19V6M17 19v-5" /></svg>
+        <svg class="cz-ico cz-ico--chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 19h16M7 19V11M12 19V6M17 19v-5" /></svg>
         <div>
           <b>Čtvrtletní report</b>
           <a href="https://www.reamar.cz/prazsky-rezidencni-trh" target="_blank" rel="noopener noreferrer">Pražský rezidenční trh Q3/2026 ↗</a>
@@ -658,6 +658,24 @@ const reportPdf = '/docs/ukazka-reportu-zlevnene-projekty.pdf';
     50% { transform: translate3d(0, -16px, 0); }
   }
 
+  @keyframes cz-ring {
+    0%, 78%, 100% { transform: rotate(0deg); }
+    82% { transform: rotate(-11deg); }
+    86% { transform: rotate(9deg); }
+    90% { transform: rotate(-4deg); }
+    94% { transform: rotate(0deg); }
+  }
+  @keyframes cz-look {
+    0%, 78%, 100% { transform: translate(0, 0); }
+    84% { transform: translate(2px, 1px); }
+    90% { transform: translate(-1px, 2px); }
+    96% { transform: translate(0, 0); }
+  }
+  @keyframes cz-rise {
+    0%, 80%, 100% { transform: scaleY(1); }
+    88% { transform: scaleY(1.16); }
+  }
+
   @keyframes cz-tab-progress {
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }
@@ -666,7 +684,8 @@ const reportPdf = '/docs/ukazka-reportu-zlevnene-projekty.pdf';
   @media (prefers-reduced-motion: reduce) {
     .cz-laptop-report,
     .cz-pill { transition: none; }
-    .cz-float { animation: none; }
+    .cz-float,
+    .cz-row svg { animation: none; }
     .cz-tab[aria-selected='true']::after {
       animation: none;
       transform: scaleX(1);
@@ -731,6 +750,19 @@ const reportPdf = '/docs/ukazka-reportu-zlevnene-projekty.pdf';
     .cz-row svg {
       width: 20px;
       height: 20px;
+    }
+    .cz-ico--bell {
+      transform-origin: 50% 22%;
+      animation: cz-ring 7.2s ease-in-out infinite;
+    }
+    .cz-ico--look {
+      animation: cz-look 7.2s ease-in-out infinite;
+      animation-delay: -2.4s;
+    }
+    .cz-ico--chart {
+      transform-origin: center 80%;
+      animation: cz-rise 7.2s ease-in-out infinite;
+      animation-delay: -4.8s;
     }
     .cz-row b {
       display: block;

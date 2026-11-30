@@ -238,7 +238,7 @@ const chapters = [
     align-items: center;
     gap: 16px;
     margin: 0;
-    padding: 0 max(100px, calc((100% - 1240px) / 2));
+    padding: 0 max(100px, calc((100% - 1440px) / 2));
     text-align: center;
   }
   .tel-eye {
@@ -270,7 +270,7 @@ const chapters = [
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 88px;
     align-items: center;
-    padding: 96px max(100px, calc((100% - 1240px) / 2));
+    padding: 96px max(100px, calc((100% - 1440px) / 2));
   }
   .row + .row {
     border-top: 1px solid rgba(0, 0, 0, 0.1);
@@ -615,6 +615,18 @@ const chapters = [
     border-radius: 42px;
     background: #0c0c0e;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+  }
+  @media (min-width: 1600px) {
+    .ph {
+      --ph-scale: 0.84;
+      width: calc(270px * var(--ph-scale));
+      height: calc(556px * var(--ph-scale));
+    }
+    .ph-bezel {
+      width: 270px;
+      transform: scale(var(--ph-scale));
+      transform-origin: top left;
+    }
   }
   .ph-screen {
     position: relative;

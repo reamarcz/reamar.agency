@@ -99,7 +99,7 @@ const tiles: {
 <section id="koncept" class:list={['bah', mobileCards === 'editorial' && 'bah--editorial']} aria-labelledby="koncept-heading" data-bah data-bah-plain={plain ? '' : undefined} data-nav-hide-zone>
   <div class="bah__track" data-bah-track>
     <div class="bah__sticky" data-bah-sticky>
-      <header class="bah__head" data-bah-head data-sm-rise>
+      <header class="bah__head" data-bah-head>
         <div class="bah__dict">
           <div class="bah__lemma">
             <h2 id="koncept-heading" class="bah__h font-yellix">
@@ -283,7 +283,7 @@ const tiles: {
             <span class="bah__yt-short">Příběhy z trhu</span>
           </span>
         </a>
-        <p class="bah__quote bah__quote--cap font-yellix" data-sm-rise style="--sm-d: 80ms">Klient má při nákupu nemovitosti partnera, který nestojí na straně konkrétní nabídky, ale na straně jeho rozhodnutí.</p>
+        <p class="bah__quote bah__quote--cap font-yellix">Klient má při nákupu nemovitosti partnera, který nestojí na straně konkrétní nabídky, ale na straně jeho rozhodnutí.</p>
       </div>
 
       {showPack && <aside class="bah__pack" aria-labelledby="bah-pack-title" data-sm-rise data-sm-pack>
@@ -1324,6 +1324,15 @@ const tiles: {
   @media (min-width: 1280px) {
     .bah {
       --pad: 3.5rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .bah .bah__head {
+      width: auto;
+      margin-inline: max(100px, calc((100% - 1440px) / 2));
+      padding-inline: 0;
+      box-sizing: border-box;
     }
   }
 

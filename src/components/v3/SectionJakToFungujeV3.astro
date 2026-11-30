@@ -207,6 +207,13 @@ const phases = [
     .jf h2 { font-size: 36px; }
     .jf-phase h3 { font-size: 28px; }
   }
+  @media (min-width: 1280px) {
+    .jf {
+      padding-left: max(100px, calc((100% - 1440px) / 2));
+      padding-right: max(100px, calc((100% - 1440px) / 2));
+    }
+    .jf-wrap { max-width: none; }
+  }
   @media (max-width: 1100px) {
     .jf { padding-inline: 40px; }
     .jf-head { grid-template-columns: 1fr; gap: 20px; }

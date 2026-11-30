@@ -1,5 +1,6 @@
 ---
 import Navigation from '../components/Navigation.astro';
+import ScrollMotion from '../components/ScrollMotion.astro';
 import SmartContactModal from '../components/SmartContactModal.astro';
 import SmartMeetingModal from '../components/SmartMeetingModal.astro';
 import ProvizeModal from '../components/ProvizeModal.astro';
@@ -113,6 +114,7 @@ const {
     </script>
   </head>
   <body class="font-yellix overflow-x-clip w-full min-w-0">
+    <ScrollMotion />
     {heroIntro && <IntroLoader />}
     {/* Mobile intro (IntroLoaderMobile) temporarily off */}
     {!hideNav && <Navigation currentPath={Astro.url.pathname} asHome={navAsHome} />}
