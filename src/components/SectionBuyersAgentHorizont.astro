@@ -1558,6 +1558,7 @@ const tiles: {
     .bah__tile.is-dim {
       opacity: 0.28;
       transform: translateY(32px) scale(0.93);
+      cursor: pointer;
     }
     .bah__tile.is-dim .bah__img img {
       filter: grayscale(1) contrast(0.82) brightness(0.86);
@@ -1887,6 +1888,19 @@ const tiles: {
     box.addEventListener('click', onBox);
     box.addEventListener('keydown', onBoxKey);
 
+    const onTileClick = (event: MouseEvent) => {
+      if (!mq.matches || sec.hasAttribute('data-bah-plain')) return;
+      const targetEl = event.target;
+      if (!(targetEl instanceof Element) || targetEl.closest('a, button')) return;
+      const tile = targetEl.closest<HTMLElement>('[data-bah-tile]');
+      if (!tile) return;
+      const i = tiles.indexOf(tile);
+      if (i < 0 || i === activeIdx) return;
+      const [a, b] = RANGES[i];
+      pinTo(DWELL + ((a + b) / 2) * SLIDE);
+    };
+    row.addEventListener('click', onTileClick);
+
     const onKonceptClick = (event: Event) => {
       const targetEl = event.target;
       if (!(targetEl instanceof Element) || !targetEl.closest('a[href="#koncept"]')) return;
@@ -1926,6 +1940,7 @@ const tiles: {
       icons.disconnect();
       box.removeEventListener('click', onBox);
       box.removeEventListener('keydown', onBoxKey);
+      row.removeEventListener('click', onTileClick);
       packList?.removeEventListener('scroll', updatePackDots);
       document.removeEventListener('click', onKonceptClick, true);
       window.removeEventListener('hashchange', onHash);
