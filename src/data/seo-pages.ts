@@ -8,23 +8,26 @@ export type PageSeo = {
   ogTitle: string;
   ogDescription: string;
   ogImageAlt: string;
+  /** Název webu v og:site_name. Podstránky berou výchozí hodnotu ve SEO.astro. */
+  siteName?: string;
 };
 
 /** Finální SEO + sociální metadata — přesně dle zadání (sekce 2 + 4). */
 export const seoPages = {
   home: {
-    title: 'Agentura pro kupující | Novostavby v Praze | REAMAR',
+    siteName: 'REAMAR Agentura pro kupující',
+    title: 'Agentura pro kupující | Novostavby Praha | REAMAR',
     description:
-      'Nákupní agentura REAMAR zastupuje kupující novostaveb v Praze a okolí. Sledujeme trh, vybíráme vhodné byty a s developery jednáme ve vašem zájmu.',
+      'Zastupujeme kupující novostaveb v Praze a okolí. Vybíráme vhodné byty z celého trhu, zpřístupňujeme neveřejné předprodeje a vyjednáváme s developery.',
     canonical: '/',
     image: OG.uvod,
-    ogTitle: 'Agentura pro kupující',
+    ogTitle: 'Agentura pro kupující | Novostavby Praha | REAMAR',
     ogDescription:
-      'Přístup k neveřejným předprodejům, lepší podmínky u developerů a výběr bytů napříč celým trhem novostaveb.',
-    ogImageAlt: 'REAMAR Agency — Agentura pro kupující, náhled pro sdílení',
+      'Zastupujeme kupující novostaveb v Praze a okolí. Vybíráme vhodné byty z celého trhu, zpřístupňujeme neveřejné předprodeje a vyjednáváme s developery.',
+    ogImageAlt: 'REAMAR — Agentura pro kupující, náhled pro sdílení',
   },
   bydleni: {
-    title: 'Vlastní bydlení v novostavbě v Praze | REAMAR Agency',
+    title: 'Vlastní bydlení v novostavbě v Praze | REAMAR',
     description:
       'Hledáte novostavbu pro vlastní bydlení? Porovnáme projekty v Praze a okolí, vybereme vhodné byty a při jednání s developerem hájíme vaše zájmy.',
     canonical: '/bydleni',
@@ -32,10 +35,10 @@ export const seoPages = {
     ogTitle: 'Nové bydlení. Někdo na vaší straně.',
     ogDescription:
       'Pomáháme porovnat novostavby a hájíme vaše zájmy při jednání s developerem.',
-    ogImageAlt: 'REAMAR Agency — Bydlení, náhled pro sdílení',
+    ogImageAlt: 'REAMAR — Bydlení, náhled pro sdílení',
   },
   investice: {
-    title: 'Investice do novostaveb v Praze | REAMAR Agency',
+    title: 'Investice do novostaveb v Praze | REAMAR',
     description:
       'Investujete do bytu v novostavbě? Sledujeme ceny, dispozice i předprodeje a pomáháme vám porovnat projekty. S developery jednáme na vaší straně.',
     canonical: '/investice',
@@ -43,10 +46,10 @@ export const seoPages = {
     ogTitle: 'Investice začíná srovnáním trhu.',
     ogDescription:
       'Ceny, předprodeje a výběr investičních bytů. Developerské know-how na vaší straně.',
-    ogImageAlt: 'REAMAR Agency — Investice, náhled pro sdílení',
+    ogImageAlt: 'REAMAR — Investice, náhled pro sdílení',
   },
   oNas: {
-    title: 'Novostavby známe z druhé strany stolu | REAMAR Agency',
+    title: 'Novostavby známe z druhé strany stolu | REAMAR',
     description:
       'Známe více než 200 developerských projektů z pohledu prodeje. Dnes zkušenosti z druhé strany stolu využíváme při zastupování kupujících novostaveb.',
     canonical: '/o-nas',
@@ -54,10 +57,10 @@ export const seoPages = {
     ogTitle: 'Novostavby známe z druhé strany stolu.',
     ogDescription:
       'Zkušenosti z více než 200 developerských projektů. Dnes je využíváme pro kupující.',
-    ogImageAlt: 'REAMAR Agency — O nás, náhled pro sdílení',
+    ogImageAlt: 'REAMAR — O nás, náhled pro sdílení',
   },
   konzultace: {
-    title: 'Konzultace | Agentura pro kupující | REAMAR',
+    title: 'Konzultace | REAMAR',
     description:
       'Probereme vaše představy, podíváme se na možnosti na trhu a představíme vám formy naší spolupráce.',
     canonical: '/konzultace',
@@ -65,7 +68,7 @@ export const seoPages = {
     ogTitle: 'Dobrý nákup začíná správným rozhovorem.',
     ogDescription:
       'Nezávazná konzultace k nákupu novostavby. Ozveme se do 24 hodin.',
-    ogImageAlt: 'REAMAR Agency — Konzultace k nákupu novostavby, náhled pro sdílení',
+    ogImageAlt: 'REAMAR — Konzultace k nákupu novostavby, náhled pro sdílení',
   },
   portal: {
     title: 'Klientský portál pro kupující novostaveb | REAMAR',
@@ -76,10 +79,10 @@ export const seoPages = {
     ogTitle: 'Trh novostaveb tak, jak ho vidíme my.',
     ogDescription:
       'Klientský portál pro lepší přehled o nabídkách, cenách a srovnání projektů.',
-    ogImageAlt: 'REAMAR Agency — Klientský portál, náhled pro sdílení',
+    ogImageAlt: 'REAMAR — Klientský portál, náhled pro sdílení',
   },
   agent: {
-    title: 'Agent pro kupující: Jan Vitvera | REAMAR Agency',
+    title: 'Agent pro kupující | Jan Vitvera | REAMAR',
     description:
       'Jan Vitvera ukazuje developerský trh z druhé strany stolu. Příběhy z nákupů novostaveb, zkušenosti z praxe a videa od Agentury pro kupující.',
     canonical: '/agent-pro-kupujici',
@@ -90,23 +93,23 @@ export const seoPages = {
     ogImageAlt: 'Jan Vitvera — Agent pro kupující, náhled pro sdílení',
   },
   pribehy: {
-    title: 'Příběhy z trhu | Agentura pro kupující | REAMAR',
+    title: 'Příběhy z trhu | REAMAR',
     description:
       'Co se skutečně řeší při nákupu novostavby? Příběhy, rozhovory a zkušenosti z pražského developerského trhu. Videa a články Agentury pro kupující.',
     canonical: '/pribehy-z-trhu/',
     image: OG.pribehy,
     ogTitle: 'Příběhy z trhu. Novostavby bez filtru.',
     ogDescription: 'Videa a příběhy z praxe Agentury pro kupující.',
-    ogImageAlt: 'REAMAR Agency — Příběhy z trhu, náhled pro sdílení',
+    ogImageAlt: 'REAMAR — Příběhy z trhu, náhled pro sdílení',
   },
   kontakt: {
-    title: 'Kontakt | Agentura pro kupující novostaveb | REAMAR',
+    title: 'Kontakt | REAMAR',
     description:
       'Hledáte nové bydlení nebo investiční byt? Napište nám, co hledáte. Probereme vaše zadání a možnosti zastupování při nákupu novostavby v Praze a okolí.',
     canonical: '/kontakt',
     image: OG.uvod,
     ogTitle: 'Pojďme probrat, co hledáte.',
     ogDescription: 'Agentura pro kupující novostaveb. Napište nám své zadání.',
-    ogImageAlt: 'REAMAR Agency — Kontakt, náhled pro sdílení',
+    ogImageAlt: 'REAMAR — Kontakt, náhled pro sdílení',
   },
 } as const satisfies Record<string, PageSeo>;

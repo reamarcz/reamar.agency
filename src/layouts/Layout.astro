@@ -22,6 +22,7 @@ interface Props {
   canonical?: string;
   ogType?: string;
   robots?: string;
+  siteName?: string;
   heroIntro?: boolean;
   theme?: 'light' | 'dark';
   hideNav?: boolean;
@@ -29,7 +30,7 @@ interface Props {
   navAsHome?: boolean;
 }
 const {
-  title = 'REAMAR Agency',
+  title = 'REAMAR',
   description = 'Nákupní agentura REAMAR zastupuje kupující novostaveb v Praze a okolí.',
   image,
   ogTitle,
@@ -38,6 +39,7 @@ const {
   canonical,
   ogType,
   robots,
+  siteName,
   heroIntro = false,
   theme = 'light',
   hideNav = false,
@@ -79,6 +81,7 @@ const {
       canonical={canonical}
       ogType={ogType}
       robots={robots}
+      siteName={siteName}
     />
     <link rel="icon" type="image/svg+xml" href="/images/Reamar%20SVG.svg" />
     <script is:inline>

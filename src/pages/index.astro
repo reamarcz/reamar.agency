@@ -35,8 +35,9 @@ const s = seoPages.home;
   ogTitle={s.ogTitle}
   ogDescription={s.ogDescription}
   ogImageAlt={s.ogImageAlt}
+  siteName={s.siteName}
 >
-  <JsonLd data={organizationGraph()} />
+  <JsonLd data={organizationGraph(s.siteName)} />
   <div class="hero-cover hero-cover--plain-em">
     <div class="hero-cover-pin">
       <div class="v3-desk"><HeroV3 /></div>

@@ -13,6 +13,8 @@ interface Props {
   ogType?: string;
   /** např. „noindex, follow“ pro stránky chyb */
   robots?: string;
+  /** Výchozí platí pro podstránky. Homepage posílá vlastní název. */
+  siteName?: string;
 }
 
 const {
@@ -25,6 +27,7 @@ const {
   canonical,
   ogType = 'website',
   robots = 'index, follow',
+  siteName = 'REAMAR Agentura pro kupující',
 } = Astro.props;
 const baseUrl = SITE_URL;
 const ogImage = image?.startsWith('http')
@@ -43,7 +46,7 @@ const canonicalUrl = canonical?.startsWith('http') ? canonical : canonical ? `${
 {robots.includes('noindex') && <meta name="googlebot" content={robots} />}
 
 <meta property="og:type" content={ogType} />
-<meta property="og:site_name" content="REAMAR Agency" />
+<meta property="og:site_name" content={siteName} />
 {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
 <meta property="og:title" content={ogTitleVal} />
 <meta property="og:description" content={ogDescVal} />

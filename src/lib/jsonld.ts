@@ -4,14 +4,14 @@ export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 /** Minimální Organization + WebSite — jen ověřené údaje z webu. */
-export function organizationGraph() {
+export function organizationGraph(websiteName = 'REAMAR Agentura pro kupující') {
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Organization',
         '@id': ORG_ID,
-        name: 'REAMAR Agency',
+        name: 'REAMAR',
         alternateName: ['Agentura pro kupující', 'Reamar Invest Group, s.r.o.'],
         url: `${SITE_URL}/`,
         logo: `${SITE_URL}/images/Reamar%20main.png`,
@@ -30,7 +30,7 @@ export function organizationGraph() {
       {
         '@type': 'WebSite',
         '@id': WEBSITE_ID,
-        name: 'REAMAR Agency',
+        name: websiteName,
         url: `${SITE_URL}/`,
         publisher: { '@id': ORG_ID },
         inLanguage: 'cs-CZ',

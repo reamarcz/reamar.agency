@@ -34,7 +34,7 @@ const s = seoPages.pribehy;
 
 const dily = await getDily();
 const latest =
-  dily.find((dil) => dil.data.stav === 'novy') ||
+  dily.find((dil) => dil.data.slug === 'vybiram-penthouse' && dilJePublikovany(dil)) ||
   dily.find((dil) => dilJePublikovany(dil)) ||
   dily[0];
 if (!latest) throw new Error('Chybí díly v src/content/dily');
@@ -114,7 +114,6 @@ const itemList = {
             ))}
           </h1>
           <p class="pz-board-ep">
-            <span class="pz-badge">Nový díl</span>
             <span>Díl {padDil(latest.data.cislo)} · {latest.data.tema}</span>
           </p>
           <div class="pz-board-meta">
@@ -164,16 +163,17 @@ const itemList = {
             {dily.map((dil) => {
               const live = dilJePublikovany(dil);
               const stav = dilStavLabel(dil.data.stav);
+              const jeNovy = dil.data.stav === 'novy' && dil.data.slug !== 'vybiram-penthouse';
               const tileClass = [
                 'pz-tile',
-                dil.data.stav === 'novy' && 'is-new',
+                jeNovy && 'is-new',
                 !live && 'is-upcoming',
               ];
               const body = (
                 <>
                   <span class="pz-tile-im">
                     <img src={dil.data.poster} alt="" width="640" height="360" />
-                    {dil.data.stav === 'novy' && <em class="pz-badge">Nový díl</em>}
+                    {jeNovy && <em class="pz-badge">Nový díl</em>}
                     {live && <span class="pz-tile-play" aria-hidden="true" set:html={play} />}
                     {live && dil.data.delka && <i>{dil.data.delka}</i>}
                   </span>
